@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#070A1C">
 <title>CAVE</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1117,6 +1117,42 @@
   }
   .fmenu, .ftoast { background: var(--pop-2); border-color: rgba(var(--on), .1); }
   .fbtn.main { background: rgb(var(--on)); border-color: transparent; color: var(--ink-on); box-shadow: 0 10px 30px -10px rgba(167, 182, 242, .5); }
+  /* ===== Telefon kabuğu =====
+     Belge hiç kaymaz; .device ekrana sabit, yalnızca .phone kayar. Bar ve pencereler .device'a göre durur.
+     (Eskiden belge kayıyordu: sayfa geçişinde yana taşan içerik ekranı büyütüp barı zıplatıyordu.) */
+  @media not ((hover: hover) and (pointer: fine)) {
+    html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+    .device { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--bg-b); }
+    .phone { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .phone::-webkit-scrollbar { display: none; }
+    .app { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+    .sheet { margin-bottom: calc(-110px - env(safe-area-inset-bottom)); padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+    .prog-sheet { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+    .device .nav, .device .subnav, .device .modal, .device .splash, .device .onb, .device .ftoast, .device .snow-layer { position: absolute; }
+    /* iPhone, 16px'ten küçük yazı alanına dokununca sayfayı yakınlaştırıp öyle bırakıyor */
+    .device input, .device select, .device textarea { font-size: 16px; }
+    /* Klavye açıkken bar gizlenir, pencere klavyenin üstünde kalan alana ortalanır */
+    .nav { transition: opacity .2s ease; }
+    .klavye .device .nav, .klavye .device .subnav { opacity: 0; pointer-events: none; }
+    .klavye .device .modal { padding-bottom: calc(20px + var(--kb, 0px)); }
+    .klavye .device .msheet { max-height: calc(100vh - 40px - var(--kb, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+    /* Akıcılık: bulanıklık yalnızca barlarda kalsın, o da sürüklerken değişmesin */
+    :root, :root[data-theme] { --blur: none; }
+    .device .sheet, .device .puan-chip, .device .modal-bg { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .device .subnav:not(.show) { visibility: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .device .nav.scrubbing, .device .subnav.scrubbing { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+    .device .nav.scrubbing .nav-pill, .device .subnav.scrubbing button.on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .device .nav-pill { transition: transform .32s cubic-bezier(.3, 1.2, .5, 1), background .2s; will-change: transform; }
+    .page.from-right, .page.from-left, .sub.from-right, .sub.from-left { animation-duration: .24s; }
+    /* Araba sahnesi: boştayken sürekli çizim yok, gece/akşam tonu katman katman değil tek seferde */
+    .device .gr-yildiz i, .device .gr-ic .bp, .device .gr-isin.on { animation: none; }
+    .device .gr-ic .bp { opacity: .8; }
+    .device [data-vakit] .gr-ic > .gr-g:not(.gr-glow) { filter: none; }
+    .device [data-vakit="gece"] .gr-ic { filter: brightness(.86) saturate(.92); }
+    .device [data-vakit="aksam"] .gr-ic { filter: sepia(.1) saturate(1.05); }
+    div.device .gr-inc { border-radius: 0; }
+    .device .gr-inc-ust { padding-top: calc(16px + env(safe-area-inset-top)); }
+  }
 </style>
 </head>
 <body>
@@ -2767,6 +2803,20 @@ setTimeout(layoutScene);
 const ONB_KEY = "todo-onboarded-v1";
 const onboarded = (() => { try { return localStorage.getItem(ONB_KEY) === "1"; } catch (e) { return false; } })();
 setTimeout(() => $("splash").remove(), 3000);
+/* Telefonda klavye: açıkken barı gizle, pencereyi görünen alana ortala; kapanınca kaymış ekranı yerine al */
+if (!matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const kok = document.documentElement, vv = window.visualViewport;
+  const yazi = (el) => el && el.matches && el.matches("textarea, input:not([type=date]):not([type=time]):not([type=checkbox]):not([type=file]):not([type=range])");
+  const olc = () => {
+    const acik = yazi(document.activeElement);
+    kok.classList.toggle("klavye", acik);
+    kok.style.setProperty("--kb", acik && vv ? `${Math.max(0, Math.round(innerHeight - vv.height))}px` : "0px");
+    if (!acik || document.activeElement.closest(".modal")) window.scrollTo(0, 0);
+  };
+  document.addEventListener("focusin", olc);
+  document.addEventListener("focusout", () => setTimeout(olc, 60));
+  if (vv) vv.addEventListener("resize", olc);
+}
 /* PWA: yalnızca yayında (https) service worker kur; yerel geliştirmede önbellek karışmasın */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 

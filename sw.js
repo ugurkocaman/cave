@@ -1,7 +1,7 @@
 /* CAVE service worker: uygulama internetsiz de açılır.
    Sayfa (index.html) önce ağdan istenir, olmazsa önbellekten gelir; diğer dosyalar önbellekten gelir.
    SURUM her yayında yayin.js tarafından değiştirilir, eski önbellek silinir. */
-const SURUM = "20261221154227";
+const SURUM = "20261222103833";
 const ONBELLEK = "cave-" + SURUM;
 const TEMEL = ["./", "index.html", "manifest.webmanifest", "araba/garaj.js?v=5", "araba/dekor.js", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
