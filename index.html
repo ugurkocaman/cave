@@ -75,8 +75,6 @@
   .page-head { margin-bottom: 20px; }
   .page-head small { color: var(--muted); font-size: 13px; }
   /* Anasayfa üst satır: tarih ve sınav sayacı */
-  .top-row { display: flex; align-items: center; gap: 8px; }
-  .top-mid { flex: 1; display: flex; justify-content: space-evenly; align-items: center; text-align: center; }
   .top-btn {
     width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
     background: var(--card); border: 1px solid var(--line); color: var(--text); overflow: hidden;
@@ -86,11 +84,7 @@
   .top-btn svg { width: 20px; height: 20px; }
   .plus-btn { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
   .plus-btn svg { width: 21px; height: 21px; }
-  .avatar-btn { font-weight: 600; font-size: 15px; color: var(--text); background: var(--card); }
-  .js-avatar img, .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tb b { display: block; font-family: "Unbounded", "Onest", sans-serif; font-size: 22px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-  .tb span { display: block; font-size: 11px; line-height: 1.2; color: var(--muted); margin-top: 5px; white-space: nowrap; }
-  .tb.right b { color: var(--accent); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   #greeting { margin-top: 28px; }
   .ph-title { margin-top: 24px; }
   .ph-title small { display: block; }
@@ -98,7 +92,7 @@
 
   /* Cards */
   .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
-  #task-list .item, #home-list .item, #program-list .item, #exam-list .item, #period-list .item, .lesson, .ab { border-radius: 24px; }
+  .lesson, .ab { border-radius: 24px; }
   .exam-card .title { font-family: "Unbounded", "Onest", sans-serif; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
     .course-pick input[type="date"] { border: 0; outline: 0; color: var(--muted); width: auto; padding: 6px 10px; border-radius: 999px; font-size: 13px; background: var(--card-2); }
   .when-btn { align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 500; transition: background .2s, color .2s; }
@@ -148,11 +142,10 @@
   .duo .danger svg { color: var(--danger); }
   .duo > * + * { position: relative; }
   .duo > * + *::before { content: ""; position: absolute; left: -3px; top: 25%; bottom: 25%; width: 1px; background: var(--line); }
-  .tb.right { cursor: pointer; }
 
   /* Anasayfa konsept alanı */
   .concept { height: 240px; position: relative; display: flex; justify-content: center; }
-  .concept.araba-alan { height: 320px; margin-left: -20px; margin-right: -20px; overflow: hidden; }
+  .concept.araba-alan { height: 298px; margin-left: -20px; margin-right: -20px; overflow: hidden; }
   .concept.empty::before { content: "Konsept alanı"; width: 100%; height: 100%; display: grid; place-items: center; border: 2px dashed var(--card-2); border-radius: 28px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
   /* Renk lekesi: karakterin arkasında kıyafet rengine uyan düz çizgi roman lekesi */
   /* karakterin alt çizgisi Odaklan adacığına oturur (odak kartı yokken) */
@@ -168,15 +161,14 @@
             mask-image: linear-gradient(#000 0, #000 calc(100% - 170px), transparent calc(100% - 36px)); }
   .hero-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* sahne varken üst yazılar her temada açık renk */
-  #p-home.scened .page-head h1, #p-home.scened .tb:not(.right) b { color: #f4f4f7; }
-  #p-home.scened .tb span { color: rgba(255, 255, 255, .7); }
+  #p-home.scened .page-head h1 { color: #f4f4f7; }
   /* Açılış animasyonu */
   .splash { position: fixed; inset: 0; z-index: 400; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
     animation: spOut .45s ease 2.55s forwards; }
   @keyframes spOut { to { opacity: 0; visibility: hidden; } }
   /* Açılış: Mancave kutusu elle çizilir gibi çizgi çizgi belirir */
   .sp-box { width: 260px; height: auto; overflow: visible; }
-  .sp-box path { fill: none; stroke: var(--accent); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round;
+  .sp-box path { fill: none; stroke: var(--accent); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1; stroke-dashoffset: 1; animation: spDraw .4s cubic-bezier(.5, 0, .3, 1) forwards; }
   @keyframes spDraw { to { stroke-dashoffset: 0; } }
   .sp-box path:nth-child(1) { animation-duration: 0.24s; animation-delay: 0.21s; }
@@ -214,7 +206,7 @@
   .onb-floor { position: absolute; left: 50%; top: 54%; width: 230px; height: 46px; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
     border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); opacity: 0; }
   .onb-logo { position: relative; width: 210px; height: auto; overflow: visible; }
-  .onb-logo path { fill: none; stroke: var(--accent); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .onb-logo path { fill: none; stroke: var(--accent); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
   .onb-mark { position: relative; display: flex; gap: 14px; font-family: "Unbounded", "Onest", sans-serif; font-size: 30px; font-weight: 600; color: var(--text); letter-spacing: 0; }
   .onb-mark span { opacity: 0; transform: translateY(10px); display: inline-block; }
   .onb-hero.ciz .onb-glow { animation: onbGlow 1.6s ease .2s forwards, onbPulse 4s ease-in-out 1.8s infinite; }
@@ -312,7 +304,6 @@
   /* Program: anasayfadaki gibi sabit alt pencere */
   #p-courses.on { display: flex; flex-direction: column; flex: 1; }
   #s-program.on { display: flex; flex-direction: column; flex: 1; }
-  .prog-sheet { margin-top: 30px; padding-bottom: 190px; }   /* alt sekme barı + ana bar payı */
   
   /* Lists */
   .list { display: flex; flex-direction: column; gap: 8px; }
@@ -325,13 +316,12 @@
     width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--check); flex-shrink: 0;
     display: grid; place-items: center; transition: .15s;
   }
+  .check, .ab-del { position: relative; } .check::before, .ab-del::before { content: ""; position: absolute; inset: -13px -11px; }   /* görünmeyen dokunma payı */
   .check.on { background: var(--accent); border-color: var(--accent); }
   .check.on::after { content: ""; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
   .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
   /* Sade palet: ders renkleri gösterilmez (yalnızca metin, gri, mor vurgu, kırmızı uyarı) */
   .dot, .cdot, #swatches { display: none !important; }
-  .icon-btn { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); }
-  .icon-btn:hover { background: var(--card-2); color: var(--danger); }
   .empty { text-align: center; color: var(--muted); padding: 28px 16px; font-size: 14px; }
 
   /* Forms */
@@ -363,8 +353,8 @@
   .cdrop-i { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 10px; font-size: 14px; text-align: left; color: var(--text); }
   .cdrop-i span { flex: 1; }
   .cdrop-i small { font-size: 12px; color: var(--muted); }
-  .cdrop-i.on { background: rgb(var(--on)); color: var(--ink-on); font-weight: 600; }
-  .cdrop-i.on small { color: var(--ink-on); opacity: .6; }
+  .cdrop-i.on { background: var(--ana); color: var(--ana-ink); font-weight: 600; }
+  .cdrop-i.on small { color: var(--ana-ink); opacity: .6; }
   .cdrop-i.new { margin-top: 4px; border-top: 1px dashed var(--line); border-radius: 0 0 10px 10px; color: var(--muted); }
   .cdrop-d { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
   .course-pick { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -454,10 +444,6 @@
   .fbtn.main.run .i-pause { display: block; }
   .fbtn[disabled] { opacity: .3; pointer-events: none; }
   .focus-sheet { margin-top: 36px; }
-  .fstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .fstats div { background: var(--card-2); border-radius: 20px; padding: 12px; text-align: center; }
-  .fstats b { display: block; font-family: "Unbounded", "Onest", sans-serif; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .fstats span { font-size: 11px; color: var(--muted); }
   .fweek { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; padding: 16px 8px 4px; margin: 10px 0 14px; border-radius: 20px; background: var(--card-2); }
   .fweek > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .fweek .bar { width: 6px; height: 56px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
@@ -502,8 +488,8 @@
   /* Pencerelerin üstünde birikmiş kar */
   /* Kenarları da saran, düzensiz kar örtüsü (köşelerin eğrisine göre kırpılır) */
   :root[data-theme="snow"] .sheet::before {
-    content: ""; position: absolute; left: -6px; right: -6px; top: -16px; height: 30px; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dfe6f3%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%2044C30%2040%2060%2024%20110%2012%20150%204%20190%209%20240%207S320%203%20370%206%20450%2010%20500%206%20580%202%20640%206%20720%209%20780%205%20850%204%20890%2010%20940%2026%20975%2040%201000%2044%201000%2044C975%2047%20950%2050%20920%2052S860%2055%20820%2053%20760%2057%20700%2055%20640%2052%20580%2055%20520%2058%20460%2055%20400%2052%20340%2055%20280%2057%20220%2054%20160%2051%20110%2053%2050%2050%200%2044%200%2044Z%22/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 30px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dfe6f3%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%2044C30%2040%2060%2024%20110%2012%20150%204%20190%209%20240%207S320%203%20370%206%20450%2010%20500%206%20580%202%20640%206%20720%209%20780%205%20850%204%20890%2010%20940%2026%20975%2040%201000%2044%201000%2044C975%2047%20950%2050%20920%2052S860%2055%20820%2053%20760%2057%20700%2055%20640%2052%20580%2055%20520%2058%20460%2055%20400%2052%20340%2055%20280%2057%20220%2054%20160%2051%20110%2053%2050%2050%200%2044%200%2044Z%22/%3E%3C/svg%3E") no-repeat center / calc(100% + 12px) 100%;
     filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35));
   }
   /* Yılbaşı: karlı kenarda Noel Baba, çam ağaçları ve hediye çuvalı */
@@ -513,7 +499,7 @@
   }
   .tp.snow .tp-shot::after { content: ""; position: absolute; right: 8px; bottom: 6px; width: 54px; height: 32px;
     background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2276%206%2086%2052%22%3E%3Crect%20x%3D%2282.5%22%20y%3D%2250.6%22%20width%3D%223.1%22%20height%3D%225.4%22%20fill%3D%22%235b3a29%22%2F%3E%3Cpath%20d%3D%22M84%2022.0L87.7%2034.9H80.3Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M84%2022.0L86.0%2029.1Q85.0%2030.7%2084%2028.5Q83.0%2030.7%2082.0%2029.1Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M84%2029.8L91.3%2044.5H76.7Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M84%2029.8L88.0%2037.9Q86.0%2039.5%2084%2037.3Q82.0%2039.5%2080.0%2037.9Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M84%2037.6L95.0%2050.6H73.0Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M84%2037.6L90.0%2044.7Q87.0%2046.3%2084%2044.1Q81.0%2046.3%2078.0%2044.7Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Crect%20x%3D%22103.9%22%20y%3D%2248.6%22%20width%3D%224.2%22%20height%3D%227.4%22%20fill%3D%22%235b3a29%22%2F%3E%3Cpath%20d%3D%22M106%2010.0L111.0%2027.5H101.0Z%22%20fill%3D%22%232e7d55%22%2F%3E%3Cpath%20d%3D%22M106%2010.0L108.8%2019.6Q107.4%2021.2%20106%2019.0Q104.6%2021.2%20103.2%2019.6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M106%2020.6L116.0%2040.4H96.0Z%22%20fill%3D%22%232e7d55%22%2F%3E%3Cpath%20d%3D%22M106%2020.6L111.5%2031.5Q108.8%2033.1%20106%2030.9Q103.2%2033.1%20100.5%2031.5Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M106%2031.1L121.0%2048.6H91.0Z%22%20fill%3D%22%232e7d55%22%2F%3E%3Cpath%20d%3D%22M106%2031.1L114.2%2040.8Q110.1%2042.4%20106%2040.2Q101.9%2042.4%2097.8%2040.8Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Ccircle%20cx%3D%22106.0%22%20cy%3D%2230.7%22%20r%3D%221.5%22%20fill%3D%22%23ff5c61%22%2F%3E%3Ccircle%20cx%3D%22100.6%22%20cy%3D%2241.3%22%20r%3D%221.5%22%20fill%3D%22%23f5d06b%22%2F%3E%3Ccircle%20cx%3D%22112.0%22%20cy%3D%2246.8%22%20r%3D%221.5%22%20fill%3D%22%237b7bff%22%2F%3E%3Ccircle%20cx%3D%22104.5%22%20cy%3D%2251.4%22%20r%3D%221.5%22%20fill%3D%22%23ff5c61%22%2F%3E%3Cpath%20fill%3D%22%23f5d06b%22%20d%3D%22M106%205.5l1.3%202.7%203%20.4-2.2%202.1.5%203-2.6-1.4-2.6%201.4.5-3-2.2-2.1%203-.4z%22%2F%3E%3Crect%20x%3D%22126.7%22%20y%3D%2251.5%22%20width%3D%222.5%22%20height%3D%224.5%22%20fill%3D%22%235b3a29%22%2F%3E%3Cpath%20d%3D%22M128%2028.0L131.0%2038.7H125.0Z%22%20fill%3D%22%23174a34%22%2F%3E%3Cpath%20d%3D%22M128%2028.0L129.7%2033.9Q128.8%2035.5%20128%2033.3Q127.2%2035.5%20126.3%2033.9Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M128%2034.4L134.0%2046.5H122.0Z%22%20fill%3D%22%23174a34%22%2F%3E%3Cpath%20d%3D%22M128%2034.4L131.3%2041.1Q129.7%2042.7%20128%2040.5Q126.3%2042.7%20124.7%2041.1Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M128%2040.9L137.0%2051.5H119.0Z%22%20fill%3D%22%23174a34%22%2F%3E%3Cpath%20d%3D%22M128%2040.9L132.9%2046.7Q130.5%2048.3%20128%2046.1Q125.5%2048.3%20123.0%2046.7Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Crect%20x%3D%22145.0%22%20y%3D%2252.5%22%20width%3D%222.0%22%20height%3D%223.5%22%20fill%3D%22%235b3a29%22%2F%3E%3Cpath%20d%3D%22M146%2034.0L148.3%2042.4H143.7Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M146%2034.0L147.3%2038.6Q146.6%2040.2%20146%2038.0Q145.4%2040.2%20144.7%2038.6Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M146%2039.1L150.7%2048.5H141.3Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M146%2039.1L148.6%2044.3Q147.3%2045.9%20146%2043.7Q144.7%2045.9%20143.4%2044.3Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M146%2044.1L153.0%2052.5H139.0Z%22%20fill%3D%22%231f5a40%22%2F%3E%3Cpath%20d%3D%22M146%2044.1L149.8%2048.7Q147.9%2050.3%20146%2048.1Q144.1%2050.3%20142.2%2048.7Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.92%22%2F%3E%3C%2Fsvg%3E") no-repeat right bottom / contain; }
-  .nav, .subnav { touch-action: none; user-select: none; -webkit-user-select: none; }
+  .nav { touch-action: none; user-select: none; -webkit-user-select: none; }
   .nav {
     position: fixed; left: 50%; transform: translateX(-50%);
     bottom: calc(14px + env(safe-area-inset-bottom));
@@ -558,7 +544,6 @@
     .phone::-webkit-scrollbar { display: none; }
     :root { --top-pad: 58px; }           /* çentik ve durum çubuğu payı */
     .nav { position: absolute; bottom: 26px; } /* çerçeveye sabit, ana ekran çizgisinin üstünde */
-    .device .subnav { position: absolute; bottom: 100px; }
     .device .ftoast { position: absolute; }
     .device .snow-layer { position: absolute; border-radius: 47px; }
     .device .ffill { position: absolute; border-radius: 47px; overflow: hidden; }
@@ -574,32 +559,6 @@
     }
   }
 
-  /* ===== Dersler: alt sekmeler ===== */
-  /* Dersler alt sekme barı: ana barın üstünde yüzen hap */
-  .subnav {
-    position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
-    display: flex; align-items: center; gap: 4px; padding: 5px; z-index: 5;
-    background: var(--nav-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
-    opacity: 0; pointer-events: none; transform: translate(-50%, 16px) scale(.96);
-    transition: opacity .3s ease, transform .45s cubic-bezier(.34, 1.4, .5, 1);
-  }
-  .subnav.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
-  /* Seçili sekme genişleyip yazısını açar, diğerleri yalnızca ikon */
-  .subnav button {
-    display: flex; align-items: center; height: 38px; padding: 0 11px; border-radius: 999px;
-    color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap;
-    transition: background .35s ease, color .3s ease, padding .45s cubic-bezier(.34, 1.3, .5, 1), transform .2s;
-  }
-  .subnav button svg { width: 19px; height: 19px; flex-shrink: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
-  .subnav button span { max-width: 0; opacity: 0; overflow: hidden; margin-left: 0;
-    transition: max-width .45s cubic-bezier(.34, 1.2, .5, 1), opacity .25s ease, margin .45s cubic-bezier(.34, 1.2, .5, 1); }
-  .subnav button.on { background: var(--accent-soft); color: var(--accent); padding: 0 14px; }
-  .subnav button.on span { max-width: 110px; opacity: 1; margin-left: 7px; transition-delay: 0s, .08s, 0s; }
-  .subnav button.on svg { transform: scale(1.06); }
-  .subnav button:active { transform: scale(.93); }
-  .seg-pill { display: none; }
-  #p-courses { padding-bottom: 64px; } /* alt sekme barına yer */
 
   /* Bugün: üstten inen (baş aşağı) kart */
   .top-sheet {
@@ -640,7 +599,6 @@
   .lesson .tag { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .lesson .name { font-weight: 600; font-size: 16px; margin: 1px 0; }
   .lesson .info { font-size: 13px; color: var(--muted); }
-  .lesson.dim { opacity: .65; }
   .lesson.now { padding: 18px 16px; border: 1px solid var(--check); }
   .lesson.now .name { font-family: "Unbounded", "Onest", sans-serif; font-size: 18px; }
   .lesson.now .info b { color: var(--text); font-weight: 600; }
@@ -653,11 +611,7 @@
   .abs-btn:active { transform: scale(.9); }
 
   /* Hava durumu */
-  .wx-top { display: flex; align-items: center; gap: 14px; }
-  .wx-icon { width: 56px; height: 56px; border-radius: 18px; background: var(--card-2); display: grid; place-items: center; flex-shrink: 0; }
-  .wx-icon svg { width: 32px; height: 32px; }
   .wxi { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .wx-temp { font-family: "Unbounded", "Onest", sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1; }
   .link { color: var(--accent); font-size: 12px; font-weight: 600; }
   /* Konum satırı (kartın en üstü) */
   .loc-row { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -723,11 +677,11 @@
   .chip small { font-size: 10.5px; letter-spacing: .02em; }
   .chip b { font-family: "Unbounded", "Onest", sans-serif; font-size: 16px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .chip.today { color: var(--text); font-weight: 600; }
-  .chip.on { color: var(--ink-on); font-weight: 600; }
+  .chip.on { color: var(--ana-ink); font-weight: 600; }
   .chip.today:not(.on) { border-color: var(--muted); }
   .chip i { width: 4px; height: 4px; border-radius: 50%; background: transparent; transition: background .25s; }
   .chip.has i { background: var(--check); }
-  .chip.on.has i { background: var(--ink-on); }
+  .chip.on.has i { background: var(--ana-ink); }
   .slot-time { width: 44px; font-size: 12px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
   .slot-time b { color: var(--text); font-weight: 600; font-size: 13px; }
 
@@ -743,7 +697,7 @@
   .ab-step { display: flex; align-items: center; gap: 2px; }
   .ab-step button { width: 38px; height: 38px; border-radius: 12px; font-size: 20px; font-weight: 500; line-height: 1; display: grid; place-items: center; transition: transform .15s, background .2s; }
   .ab-step button[data-abs-minus] { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
-  .ab-step button[data-abs-plus] { background: rgb(var(--on)); color: var(--ink-on); box-shadow: 0 6px 16px -6px rgb(var(--on) / .55); }
+  .ab-step button[data-abs-plus] { background: var(--ana); color: var(--ana-ink); box-shadow: 0 6px 16px -6px rgb(var(--on) / .55); }
   .ab-step button:active { transform: scale(.88); }
   .ab-step button[disabled] { opacity: .3; box-shadow: none; }
   .ab-n { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 46px; height: 38px; margin: 0 4px; border-radius: 12px; background: var(--card-2); font-family: "Unbounded", "Onest", sans-serif; font-variant-numeric: tabular-nums; }
@@ -861,21 +815,7 @@
   /* Başlıklar: Unbounded, sıkı harf aralığı */
   .page-head h1 { font-weight: 500; font-size: 34px; line-height: 1.04; letter-spacing: -.05em; }
   #greeting { margin-top: 30px; }
-  .tb b { font-weight: 600; letter-spacing: -.04em; }
-  .tb.right b { color: var(--citrus); }
   /* Üst satır: solda tarih ve sınav sayacı aynı biçimde yan yana, sağda + ve profil */
-  .top-row { gap: 10px; }
-  .top-mid { order: 0; flex: 1; min-width: 0; justify-content: flex-start; gap: 24px; text-align: left; }
-  .top-row .plus-btn { order: 1; }
-  .top-row .avatar-btn { order: 2; }
-  .tb { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .tb b { font-size: 30px; line-height: .9; letter-spacing: -.06em; flex-shrink: 0; }
-  .tb span { margin-top: 0; font-size: 12px; line-height: 1.3; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .tb span i { display: block; font-style: normal; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-  .tb.right { max-width: 50%; }
-  .tb.right span { max-width: 112px; }
-  .top-row .top-btn { width: 38px; height: 38px; }
-  .top-row .top-btn svg { width: 19px; height: 19px; }
   /* Yazı tipleri: başlıklar ve sayılar Unbounded, geri kalan her şey Onest */
   :root { --font: "Onest", -apple-system, "Segoe UI", Roboto, sans-serif; --display: "Unbounded", "Onest", sans-serif; }
   body, button, input, select, textarea { font-family: var(--font); }
@@ -883,8 +823,8 @@
   .sheet-head h2, .msheet-head h2 { font-size: 17px; }
   .onb h2 { font-size: 26px; letter-spacing: -.045em; }
   /* Tek başına duran sayılar */
-  .slot-time, .slot-time b, .tfilter em, .fweek em, .lesson .info b, .wx-temp, .rain .pct,
-  .tb b, .fr-txt, .fgo-time b, .frow b, .fstats b, .chip b, .exam-days b, .ab-n, .ses .st, .wheel .wi, .wcolon {
+  .slot-time, .slot-time b, .tfilter em, .fweek em, .lesson .info b, .wx-oz b, .rain .pct,
+  .fr-txt, .fgo-time b, .frow b, .fozet b, .chip b, .exam-days b, .ab-n, .ses .st, .wheel .wi, .wcolon {
     font-family: var(--display); font-variant-numeric: tabular-nums;
   }
   .slot-time { font-size: 11px; letter-spacing: -.02em; }
@@ -914,49 +854,48 @@
   :root[data-theme="light"] .sheet { background: rgba(255, 255, 255, .55); border-top-color: rgba(38, 36, 60, .08); }
 
   /* Düğmeler: ana eylem beyaz (açıkta koyu) hap, yazısı lacivert */
-  .btn { background: rgb(var(--on)); color: var(--ink-on); border-radius: 16px; font-weight: 620; }
+  .btn { background: var(--ana); color: var(--ana-ink); border-radius: 16px; font-weight: 620; }
   .btn.ghost { background: var(--card-2); color: var(--text); }
-  .fgo { background: rgb(var(--on)); color: var(--ink-on); }
+  .fgo { background: var(--ana); color: var(--ana-ink); }
   .add-slot { border: 1.5px dashed rgba(var(--on), .16); background: rgba(var(--on), .03); border-radius: 18px; }
   .add-slot span { color: var(--citrus); }
 
   /* Seçili sekmeler: beyaz hap, lacivert yazı (Plenna'daki gibi) */
-  .seg button.on { background: rgb(var(--on)); color: var(--ink-on); box-shadow: none; }
-  .tf-pill { background: rgb(var(--on)); }
-  .tfilter button.on { color: var(--ink-on); }
-  .tfilter button.on em { background: var(--ink-on); color: rgb(var(--on)); }
-  .day-pill, .prog-sheet .day-pill { background: rgb(var(--on)); box-shadow: 0 6px 18px -6px rgb(var(--on) / .55); }
+  .seg button.on { background: var(--ana); color: var(--ana-ink); box-shadow: none; }
+  .tf-pill { background: var(--ana); }
+  .tfilter button.on { color: var(--ana-ink); }
+  .tfilter button.on em { background: var(--ana-ink); color: var(--ana); }
+  .day-pill, .prog-sheet .day-pill { background: var(--ana); box-shadow: 0 6px 18px -6px rgb(var(--on) / .55); }
 
   /* Alt menü: temaya göre cam ada; parmakla sürüklerken sıvı cam efekti */
+  :root { --ana: rgb(var(--on)); --ana-ink: var(--ink-on); }      /* ana düğme: temalar kendi rengini verebilir */
   :root { --bar-bg: rgba(20, 27, 66, .72); --bar-ink: rgba(255, 255, 255, .78); --bar-hi: #fff; --bar-pill: #fff; --bar-on: #1D2A5C;
     --bar-edge: rgba(255, 255, 255, .08); --bar-shadow: rgba(0, 0, 0, .7); --bar-sheen: rgba(255, 255, 255, .16); --bar-glass: rgba(255, 255, 255, .3); }
   :root[data-theme="black"] { --bar-bg: rgba(28, 28, 32, .72); --bar-on: #0B0B0D; }
   :root[data-theme="snow"] { --bar-bg: rgba(46, 70, 132, .52); --bar-pill: #EEF4FF; --bar-sheen: rgba(255, 255, 255, .22); }
   :root[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .74); --bar-ink: rgba(38, 36, 60, .66); --bar-hi: #26243C; --bar-pill: #26243C; --bar-on: #F7F8FC;
     --bar-edge: rgba(38, 36, 60, .09); --bar-shadow: rgba(38, 36, 60, .38); --bar-sheen: rgba(255, 255, 255, .9); --bar-glass: rgba(38, 36, 60, .16); }
-  .nav, .subnav {
+  .nav {
     background: var(--bar-bg); border: 0;
     -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
     box-shadow: inset 0 0 0 1px var(--bar-edge), 0 12px 30px -10px var(--bar-shadow);
     transition: background .35s, box-shadow .35s, backdrop-filter .35s, -webkit-backdrop-filter .35s, opacity .3s ease, transform .45s cubic-bezier(.34, 1.4, .5, 1);
   }
-  .nav button, .subnav button { color: var(--bar-ink); }
+  .nav button { color: var(--bar-ink); }
   .nav button.on { color: var(--bar-on); }
   .nav-pill { background: var(--bar-pill); }
-  .subnav button.on { background: var(--bar-pill); color: var(--bar-on); }
   /* Sürüklerken: daha çok bulanıklık, parlak üst kenar, camsı seçili hap */
-  .nav.scrubbing, .subnav.scrubbing {
+  .nav.scrubbing {
     background: linear-gradient(180deg, var(--bar-sheen), transparent 55%), color-mix(in srgb, var(--bar-bg) 50%, transparent);
     -webkit-backdrop-filter: blur(28px) saturate(2) brightness(1.1); backdrop-filter: blur(28px) saturate(2) brightness(1.1);
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px var(--bar-edge), 0 20px 44px -10px var(--bar-shadow);
   }
   .nav.scrubbing { transform: translateX(-50%) scale(1.035); }
-  .subnav.show.scrubbing { transform: translate(-50%, 0) scale(1.05); }
-  .nav.scrubbing .nav-pill, .subnav.scrubbing button.on {
+  .nav.scrubbing .nav-pill {
     background: var(--bar-glass); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8);
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .28), 0 8px 20px -6px var(--bar-shadow);
   }
-  .nav.scrubbing button.on, .subnav.scrubbing button.on { color: var(--bar-hi); }
+  .nav.scrubbing button.on { color: var(--bar-hi); }
   .nav.scrubbing button.on svg { transform: scale(1.3); }
   .nav-pill { transition: transform .5s cubic-bezier(.34, 1.3, .5, 1), background .25s, box-shadow .25s; }
   .home-bar { background: rgb(var(--on)); }
@@ -979,26 +918,96 @@
   .ftoday.full .fr-txt b { color: #3ccf8e; }
   :root[data-theme="light"] .fgo { box-shadow: 0 10px 24px -14px rgba(38, 36, 60, .5); }
   .fcard:not(.live) + .fgo-wrap { margin-top: 18px; }
-  /* Hesap: puan ve kod */
-  .kod-kart { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 24px; background: var(--card); box-shadow: var(--edge); }
-  .kod-puan { display: flex; align-items: center; gap: 12px; }
-  .kod-puan i { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: #F5C542; color: #5A3E00; flex-shrink: 0; box-shadow: inset 0 -3px 6px rgba(0,0,0,.18), inset 0 2px 3px rgba(255,255,255,.5); }
-  .kod-puan i svg { width: 22px; height: 22px; }
-  .kod-puan span { display: flex; flex-direction: column; min-width: 0; }
-  .kod-puan b { font-family: "Unbounded", "Onest", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .kod-puan small { font-size: 12px; color: var(--muted); }
-  .kod-form { display: flex; gap: 8px; }
-  .kod-form .input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-  .kod-form .btn { flex: 0 0 auto; padding: 0 18px; }
+  /* Hesap: canlı tema önizlemesi, işler, profil, kod */
+  .tk-ser { position: relative; display: flex; gap: 6px; margin: 16px -20px 0; padding: 6px calc(50% - 84px) 26px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .tk-ser::-webkit-scrollbar { display: none; }
+  .tk { position: relative; flex: 0 0 208px; height: 268px; scroll-snap-align: center; overflow: hidden; display: flex; flex-direction: column; padding: 20px 16px 16px; border-radius: 32px; text-align: left; color: var(--kt);
+    background: linear-gradient(rgba(var(--ko), .05) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, rgba(var(--ko), .05) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(200deg, var(--k1), var(--k2));
+    box-shadow: inset 0 0 0 1px rgba(var(--ko), .14); opacity: .55; transform: scale(.9); transition: opacity .3s, transform .35s cubic-bezier(.3, 1.2, .5, 1); }
+  .tk.on { opacity: 1; transform: none; box-shadow: inset 0 0 0 1px rgba(var(--ko), .14), 0 0 0 1px rgba(var(--on), .14), 0 16px 30px -18px rgba(0, 0, 0, .55); }
+  .tk b, .tk > span { font-family: "Unbounded", "Onest", sans-serif; font-weight: 600; letter-spacing: -.055em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tk b { font-size: 15px; } .tk b em { font-style: normal; color: var(--kc); }
+  .tk > span { font-size: 13.5px; margin-top: 10px; }
+  .tk-oto { display: block; width: calc(100% + 20px); margin: auto -10px; aspect-ratio: 340 / 230; object-fit: contain; }
+  .tk > em { font: 600 12px/34px "Unbounded", "Onest", sans-serif; letter-spacing: -.04em; text-align: center; border-radius: 13px; background: var(--kt); color: var(--kd); }
+  .tk .flakes { position: absolute; inset: 0; pointer-events: none; opacity: .8; background-image: radial-gradient(circle, #fff 1.1px, transparent 1.7px), radial-gradient(circle, rgba(255, 255, 255, .55) .9px, transparent 1.4px); background-size: 46px 52px, 31px 37px; background-position: 8px 10px, 20px 24px; }
+  .tk.dark { --k1: #161C46; --k2: #03051A; --kt: #EEF0FA; --kc: #F6B68A; --ko: 255, 255, 255; --kd: #161B3A; }
+  .tk.black { --k1: #17171A; --k2: #000; --kt: #EEF0FA; --kc: #F6B68A; --ko: 255, 255, 255; --kd: #0B0B0D; }
+  .tk.snow { --k1: #1F3870; --k2: #0A1030; --kt: #EEF4FF; --kc: #F6B68A; --ko: 255, 255, 255; --kd: #1D2A5C; }
+  .tk.light { --k1: #FFF; --k2: #ECEBF2; --kt: #26243C; --kc: #6A50C2; --ko: 38, 36, 60; --kd: #F7F8FC; }
+  .tk-ad { margin-top: -10px; text-align: center; font: 600 21px/1.3 "Unbounded", "Onest", sans-serif; letter-spacing: -.035em; }
+  .hs-isler { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .hs-isler > * { display: flex; align-items: center; justify-content: center; gap: 9px; height: 56px; border-radius: 99px; background: rgba(var(--on), .08); font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; transition: transform .15s; }
+  .hs-isler > *:active { transform: scale(.97); }
+  .hs-isler i { display: grid; } .hs-isler svg { width: 20px; height: 20px; }
+  .hs-dip { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+  .hs-dip button { min-height: 44px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .hs-dip #reset-all { color: #F08B95; } :root[data-theme="light"] .hs-dip #reset-all { color: #B3303F; }
+  .hs-ben { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .hs-ben .avatar { width: 54px; height: 54px; background: var(--citrus); color: #33190A; font: 600 22px "Unbounded", "Onest", sans-serif; } :root[data-theme="light"] .hs-ben .avatar { color: #fff; }
+  .hs-isim { flex: 1; min-width: 0; }
+  .hs-ben #name-input { width: 100%; height: 44px; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: 600 23px "Unbounded", "Onest", sans-serif; letter-spacing: -.055em; text-overflow: ellipsis; }
+  .hs-ben #name-input:focus { box-shadow: 0 2px 0 var(--citrus); }
+  .hs-foto { display: flex; gap: 8px; margin-top: 12px; } .hs-foto[hidden] { display: none; }
+  .hs-foto > * { height: 44px; padding: 0 18px; display: grid; place-items: center; border-radius: 99px; background: rgba(var(--on), .08); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .hs-puan { display: flex; align-items: center; gap: 7px; } .hs-puan svg { width: 19px; height: 19px; color: #F5B72E; } :root[data-theme="light"] .hs-puan svg { color: #D99A0B; }
+  .hs-puan b { font: 600 15.5px "Unbounded", "Onest", sans-serif; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+  /* Abonelik: üst bardaki küçük düğme, Hesap'taki satır ve göstergeli pencere */
+  .ust-abone { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px 0 10px; border-radius: 99px; background: color-mix(in srgb, var(--citrus) 17%, transparent); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform .15s; }
+  .ust-abone::after { content: ""; position: absolute; inset: -5px 0; } .ust-abone:active { transform: scale(.95); } .ust-abone svg { width: 18px; height: 18px; color: var(--citrus); }
+  .abone-orta .ust-abone { padding: 0 11px; } .abone-orta .ust-abone svg { display: none; }
+  .abone-dar .ust-abone { width: 34px; padding: 0; justify-content: center; } .abone-dar .ust-abone span { display: none; } .abone-dar .ust-abone::after { inset: -5px; }
+  .hs-abone { display: flex; align-items: center; gap: 13px; width: 100%; height: 64px; margin-top: 18px; padding: 0 20px 0 18px; border-radius: 99px; background: color-mix(in srgb, var(--citrus) 15%, transparent); color: var(--text); text-align: left; transition: transform .15s; }
+  .hs-abone:active { transform: scale(.98); }
+  .hs-abone > svg { width: 28px; height: 28px; flex-shrink: 0; color: var(--citrus); }
+  .hs-abone span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; } .hs-abone small { font-size: 13px; color: var(--muted); }
+  .hs-abone b, .hs-abone em, .abn h2, .abn-plan b { font-family: "Unbounded", "Onest", sans-serif; font-style: normal; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+  .hs-abone b { font-size: 15.5px; } .hs-abone em { font-size: 15.5px; } .hs-abone.acik em { color: var(--citrus); }
+  .abn { align-items: center; text-align: center; gap: 0; }
+  .abn-gos { display: block; width: 100%; max-width: 300px; margin-top: 4px; overflow: visible; }
+  .abn-gos path { fill: none; stroke-linecap: round; } .abn-gos .iz, .abn-gos .dol { stroke-width: 11; } .abn-gos .iz { stroke: rgba(var(--on), .12); }
+  .abn-gos .dol { stroke: var(--citrus); stroke-dasharray: 100 200; } .abn-gos .cz { stroke: rgba(var(--on), .28); stroke-width: 1.6; } .abn-gos .cz.k { stroke: rgba(var(--on), .6); stroke-width: 2.4; }
+  .abn-gos .ibre { stroke: var(--text); stroke-width: 6; transform-origin: 150px 150px; transform: rotate(180deg); }
+  .abn-gos text { text-anchor: middle; fill: var(--muted); font: 500 13px "Onest", sans-serif; }
+  .abn-gos .say { fill: var(--text); font: 600 54px "Unbounded", "Onest", sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+  .abn-gos .uc.t { fill: var(--text); font-weight: 650; }
+  .abn h2 { margin: 18px 0 0; font-size: 22px; }
+  .abn p { max-width: 270px; margin: 9px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .abn-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 18px; }
+  .abn-plan button { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 13px 14px 14px; border-radius: 20px; background: var(--card-2); color: var(--text); text-align: left; box-shadow: inset 0 0 0 1px rgba(var(--on), .08); transition: box-shadow .2s, transform .15s; }
+  .abn-plan button:active { transform: scale(.97); } .abn-plan button[aria-checked="true"] { box-shadow: inset 0 0 0 2.5px var(--ana); }
+  .abn-plan b { font-size: 16px; } .abn-plan small { font-size: 13px; color: var(--muted); } .abn-plan em { margin-top: 5px; font-style: normal; font-size: 15px; font-weight: 650; white-space: nowrap; } .abn-plan em i { font-style: normal; font-size: 13px; font-weight: 500; color: var(--muted); }
+  @media (max-width: 349px) { .abn-plan button { padding: 12px 11px 13px; } .abn-plan em { font-size: 13.5px; } .abn-plan em i { font-size: 12px; } .hs-abone { padding: 0 16px; gap: 10px; } .hs-abone b { font-size: 13.5px; } .hs-abone em { font-size: 13.5px; } }
+  .abn .row { width: 100%; margin-top: 16px; } .abn .btn { white-space: nowrap; }
+  .kod-form { display: flex; align-items: center; height: 60px; margin-top: 10px; padding: 6px; border-radius: 99px; background: rgba(var(--on), .08); transition: box-shadow .2s; }
+  .kod-form:focus-within { box-shadow: 0 0 0 2px var(--citrus); }
+  .kod-form input { flex: 1; min-width: 0; height: 100%; padding: 0 12px 0 20px; border: 0; outline: 0; background: none; color: var(--text); font-size: 16px; font-weight: 600; text-transform: uppercase; }
+  .kod-form input::placeholder { color: var(--muted); font-weight: 400; text-transform: none; }
+  .kod-form button { height: 48px; padding: 0 24px; border-radius: 99px; background: var(--ana); color: var(--ana-ink); font-size: 15px; font-weight: 600; }
+  .kod-form button:active { transform: scale(.96); }
+  .kod-alt { margin-top: 10px; text-align: center; font-size: 12.5px; color: var(--muted); }
   /* Odaklan'ın iki yanındaki butonlar yanlara geniş, köşeli hap; ikon ve yazı bir tık büyük */
   .fgo-wrap .fgar, .fgo-wrap .ftoday { width: 74px; height: 56px; border-radius: 22px; }
   .fgo-wrap .fgar svg { width: 28px; height: 28px; }
   .fgo-wrap .fgar-n { top: 3px; right: 6px; }
   .fgo-wrap .fr-txt b { font-size: 16px; }
-  .fgo-wrap .fr-txt small { font-size: 9px; margin-top: 3px; }
+  .fgo-wrap .fr-txt small { font-size: 9.5px; margin-top: 5px; letter-spacing: -.02em; }
+  .fgo-wrap .fr-txt b { white-space: nowrap; letter-spacing: -.05em; }
+  .fgo-wrap .fr-txt i { font-style: normal; font-size: 10.5px; margin-left: -1px; }
   .fgo-wrap .fr-txt { padding-top: 5px; }          /* sayı + birim, butonun optik ortasında */
   .fgo-wrap .fr-txt b { line-height: .9; }
   .fcard.live { margin-top: 16px; }                /* araba ilerleme çubuğu ile odak kartı arasında boşluk */
+  /* Dersler sekmeleri: Odak sayfasındaki seçiciyle aynı kapsül */
+  .ders-seg { margin: 18px 0 0; }
+  .ders-seg button { flex: 1 1 auto; height: 44px; padding: 0 10px; white-space: nowrap; }
+  #s-program .prog-sheet { margin-top: 4px; padding-top: 14px; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-theme="snow"] #s-program .prog-sheet { margin-top: 58px; padding-top: 22px; }   /* karlı şerit sekmelerin altında kalsın */
+  /* Kaydırarak silme: satır sola kayınca sağında Sil çıkar (bkz. "kaydırarak silme" kodu) */
+  .item, .ses { position: relative; touch-action: pan-y; }
+  .item:has(> .sil), .ses:has(> .sil) { transition: transform .32s cubic-bezier(.2, .9, .3, 1); -webkit-user-select: none; user-select: none; }
+  .item.cek, .ses.cek { transition: none; }
+  .sil { position: absolute; left: calc(100% + 10px); top: 0; bottom: 0; width: 82px; border-radius: 22px; background: #D93A40; color: #fff; font-size: 15px; font-weight: 600; }
+  :not(.kay) > .sil { width: 1px; left: auto; right: 0; overflow: hidden; clip-path: inset(50%); }
   /* Garaj butonu (Odaklan solunda) ve garaj penceresi */
   .fgar { position: relative; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; padding: 0; display: grid; place-items: center; background: var(--card); box-shadow: var(--edge); color: var(--text); transition: transform .15s, background .3s, color .3s; }
   .fgar:active { transform: scale(.93); }
@@ -1008,9 +1017,6 @@
   .fgar.hazir { background: var(--accent); color: #fff; animation: fgar-nabiz 1.6s ease-in-out infinite; }
   .fgar.hazir .fgar-n { background: #fff; color: var(--accent); }
   @keyframes fgar-nabiz { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 60% { box-shadow: 0 0 0 10px transparent; } }
-  .garaj-sheet { display: flex; flex-direction: column; gap: 12px; max-height: 86%; overflow: auto; width: 100%; }
-  .garaj-sheet .msheet-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .garaj-sheet .msheet-head small { color: var(--muted); font-size: 12.5px; }
   .concept { margin-top: 4px; }
 
   /* Açılır pencereler ve menüler: saydam cam değil, opak zemin */
@@ -1030,73 +1036,167 @@
     -webkit-backdrop-filter: none; backdrop-filter: none; }
   .msheet .input, .msheet .chip, .msheet .when-btn, .msheet .seg { background: var(--pop-2); box-shadow: inset 0 0 0 1px rgba(var(--on), .06); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .msheet .btn.ghost { background: var(--pop-2); }
-  /* Anasayfa puan rozeti: selamlamanın altında, akışta durur (hiçbir şeyin üstüne binmez) */
-  .puan-chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; height: 28px; padding: 0 12px 0 4px; border: 0; border-radius: 99px; cursor: pointer;
-    background: rgba(var(--on), .08); box-shadow: inset 0 0 0 1px rgba(var(--on), .12); color: var(--text);
-    font-family: "Unbounded", "Onest", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums;
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .puan-chip i { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: #F5C542; color: #5A3E00; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15); }
-  .puan-chip i svg { width: 13px; height: 13px; }
-  .puan-chip span { font-family: "Onest", sans-serif; font-weight: 500; font-size: 12px; color: var(--muted); }
-  .puan-chip.sinirsiz { background: linear-gradient(135deg, rgba(167, 120, 255, .25), rgba(245, 197, 66, .16)); box-shadow: inset 0 0 0 1px rgba(200, 160, 255, .35); }
-  #p-home.scened .puan-chip { color: #f4f4f7; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
-  #p-home.scened .puan-chip span { color: rgba(255, 255, 255, .7); }
+  /* ===== Üst bar: sınav sayacı (altında tarih ve sınav) · puan · ekle ===== */
+  .top-row { display: flex; align-items: center; gap: 8px; height: 48px; }
+  .ust-sinav { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 5px; text-align: left; white-space: nowrap; transition: opacity .15s; }
+  .ust-sinav:active { opacity: .6; }
+  .ust-sinav b, .ust-sinav small { overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .ust-sinav b { font-family: "Unbounded", "Onest", sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .ust-sinav b em { font-style: normal; color: var(--citrus); }
+  .ust-sinav small { font-size: 12.5px; color: var(--muted); }
+  .top-row .plus-btn, .puan-chip { height: 42px; flex-shrink: 0; border: 0; border-radius: 99px; color: var(--text); background: rgba(var(--on), .08); box-shadow: inset 0 0 0 1px rgba(var(--on), .08); }
+  :root[data-theme="light"] .top-row .plus-btn, :root[data-theme="light"] .puan-chip { color: var(--text); background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(var(--on), .09); }
+  .top-row .plus-btn { width: 42px; }
+  .top-row .plus-btn svg { width: 21px; height: 21px; }
+  .puan-chip { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; cursor: pointer; white-space: nowrap;
+    font-family: "Unbounded", "Onest", sans-serif; font-size: 13px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .puan-chip:active { transform: scale(.95); }
+  .puan-chip b { font-weight: 600; white-space: nowrap; }
+  .puan-chip i { display: flex; color: #E9B22E; }
+  :root[data-theme="light"] .puan-chip i { color: #D69A12; }
+  .puan-chip i svg { width: 16px; height: 16px; }
+  .puan-chip.sinirsiz b { display: flex; } .puan-chip.sinirsiz b svg { width: 24px; height: 13px; } .puan-chip.sinirsiz i svg { width: 19px; height: 19px; }
+  .puan-chip.art { animation: puan-art .5s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes puan-art { 40% { transform: scale(1.16); } }
+  /* Kazanılan puan: ekranın ortasından üst bara uçar */
+  .puan-ucan { position: absolute; z-index: 290; display: flex; align-items: center; gap: 7px; padding: 8px 14px 8px 9px; border-radius: 99px; pointer-events: none;
+    background: #F5C542; color: #3F2B00; font-family: "Unbounded", "Onest", sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 12px 30px -8px rgba(245, 197, 66, .6); }
+  .puan-ucan svg { width: 18px; height: 18px; }
+  /* Bildirim alt barların üstünde çıkar ki üst bardaki puanı kapatmasın; klavye açıkken yukarıda */
+  .device .ftoast { top: auto; bottom: calc(var(--alt, 26px) + 84px); transform: translate(-50%, 20px); max-width: calc(100% - 32px); }
+  .device .ftoast.show { transform: translate(-50%, 0); }
+  .klavye .device .ftoast { top: calc(var(--top-pad) + 8px); bottom: auto; }
+  /* Bildirimdeki düğme (Geri al, Gör) */
+  .ftoast.eylem.show { pointer-events: auto; padding: 7px 7px 7px 18px; display: flex; align-items: center; gap: 12px; }
+  .ftoast button { padding: 8px 14px; border-radius: 99px; background: var(--ana); color: var(--ana-ink); font-size: 13px; font-weight: 650; }
+  /* Görev satırında odağı başlat */
+  .item .odakla { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; color: var(--text); background: rgba(var(--on), .08); }
+  .item .odakla svg { width: 15px; height: 15px; margin-left: 1px; }
+  .item .odakla:active { transform: scale(.9); }
+  .item:has(.odakla) { gap: 10px; padding-right: 10px; }
+  .fcourse span { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ses .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #p-focus .ph-title { display: flex; align-items: center; justify-content: space-between; }
+  .zil-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); background: rgba(var(--on), .07); }
+  .zil-btn svg { width: 18px; height: 18px; }
+  .zil-btn.on { color: var(--text); }
+  .zil-btn.on .yok { display: none; }
+  #task-courses { max-height: 118px; overflow-y: auto; }
   #p-home #greeting { margin-top: 22px; }
-  /* ===== Soft temalar: açık tema kurallarını devralır (data-theme="light"), renkleri data-skin verir ===== */
-  :root[data-theme][data-skin="fox"] {
-    --bg: #FCF4EC; --bg-a: #FCF4EC; --bg-b: #F5E3D3; --frame-bg: #EBDACB;
-    --card: #FFFCF9; --card-2: rgba(69, 48, 31, .05); --text: #45301F; --muted: #8E7362; --line: rgba(69, 48, 31, .08); --check: rgba(69, 48, 31, .2);
-    --accent: #B8622E; --accent-soft: rgba(240, 160, 108, .22); --citrus: #B8622E; --glow: #F4A574; --on: 69, 48, 31;
-    --danger: #B4544C; --danger-soft: #FBE5E0; --nav-bg: rgba(255, 249, 243, .8);
-    --edge: 0 0 0 1px rgba(69, 48, 31, .07), 0 10px 24px -18px rgba(69, 48, 31, .3);
-    --bar-bg: rgba(255, 249, 243, .8); --bar-ink: rgba(69, 48, 31, .62); --bar-hi: #45301F; --bar-pill: #C9733F; --bar-on: #FFFCF9;
-    --bar-edge: rgba(69, 48, 31, .09); --bar-shadow: rgba(140, 80, 40, .3); --bar-glass: rgba(69, 48, 31, .14);
-    --pop: #FFFBF7; --pop-2: #F8ECE2; --gr-bp: #D9824E;
-  }
-  :root[data-skin="fox"] .modal-bg { background: rgba(69, 48, 31, .34); }
-  :root[data-skin="fox"] .sheet { background: color-mix(in srgb, #FFFCF9 62%, transparent); border-top-color: rgba(69, 48, 31, .08); }
-  :root[data-skin="fox"] .fgo { box-shadow: 0 10px 24px -14px rgba(69, 48, 31, .45); }
+  /* TEMA-BAS: bu bölümü tasarim/temalar/ekle.py yazar, elle değiştirme */
+  /* ===== Pofi, Fox, Ailuro: açık tema kurallarını devralır (data-theme="light"); renk, zemin ve hayvan data-skin'den gelir ===== */
+  .tema-zemin { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: none; }
+  @media (hover: hover) and (pointer: fine) { .tema-zemin { border-radius: 47px; } }   /* bilgisayardaki telefon çerçevesi */
+  :root[data-skin] .tema-zemin { display: block; }
+  :root[data-skin] .tema-zemin, :root[data-skin] .onb { background: linear-gradient(180deg, var(--bg-a), var(--zemin-orta) 46%, var(--bg-b)); }
+  :root[data-skin] .phone { background: none; }
+  :root[data-skin] .sheet { position: relative; background: color-mix(in srgb, var(--card) 80%, transparent); border-top-color: rgba(var(--on), .1); }
+  /* Hayvan kartın üst kenarında yatar; sekmelerin hemen altındaki Program kartında yer olmadığı için görünmez */
+  :root[data-skin] .sheet:not(.prog-sheet)::after { content: ""; position: absolute; right: var(--dost-sag); top: -39px; width: 100px; height: 53.4px; background: var(--dost) center / contain no-repeat; pointer-events: none; }
+  :root[data-skin] #p-tasks .task-sheet { margin-top: 50px; }
+  :root[data-skin] .onb .btn.ghost { background: var(--card); }
+  :root[data-skin] .hs-isler > *, :root[data-skin] .kod-form { background: color-mix(in srgb, rgb(var(--on)) 5%, var(--card)); }
+  :root[data-skin] .hs-abone { background: color-mix(in srgb, var(--citrus) 13%, var(--card)); }
+  :root[data-skin] .modal-bg { background: rgba(var(--on), .4); }
+  :root[data-skin] .fgo, :root[data-skin] .fbtn.main { box-shadow: 0 14px 26px -14px rgba(var(--golge), .8); }
+  .tk > em { position: relative; }
+  .tk.pofi > em::after, .tk.fox > em::after, .tk.ailuro > em::after { content: ""; position: absolute; right: 6px; top: -21.500px; width: 56px; height: 30px; background: var(--dost) center / contain no-repeat; }
+  .tp.pofi .tp-shot::after, .tp.fox .tp-shot::after, .tp.ailuro .tp-shot::after { content: ""; position: absolute; right: 14px; bottom: 16px; width: 56px; height: 30px; background: var(--dost) center / contain no-repeat; }
+  /* Pofi: beyazdan griye yumuşak geçiş, siyah alt bar, uyuklayan kedi */
+  :root[data-theme][data-skin="pofi"], .tk.pofi, .tp.pofi { --dost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg stroke='%231B1B20' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M98 40C108 41 112 48 109.5 55C108.5 59.5 103 62 99.5 59.5C96.5 57 99 54 100.5 51C101.5 48.5 99 47 95 47Z' fill='%2333333A'/%3E%3Cpath d='M99.5 59.5C96.5 57 99 54 100.5 51L104 54.5L108.9 56.5C107.5 60 103 62 99.5 59.5Z' fill='%23FFFFFF' stroke-width='1.2'/%3E%3Cpath d='M30 47C28 42 34 40 36 34C40 22 52 13 68 13C74 11.5 77 14 82 15.5C87 16 89 19.5 93 22C97.5 24 98 28 101 31.5C104.5 35 103 38 105 41C106 45 104 47 100 47Z' fill='%23A9AAB4'/%3E%3Cpath d='M58 14.5C62 13.2 65 13 68 13C74 11.5 77 14 82 15.5C87 16 89 19.5 93 22C97.5 24 98 28 101 31.5C96 34 90 32 87 27.5C82 30 74 27 73 21.5C67 23 60 20 58 14.5Z' fill='%2333333A' stroke='none'/%3E%3Cpath d='M30 47C28 42 34 40 36 34C40 22 52 13 68 13C74 11.5 77 14 82 15.5C87 16 89 19.5 93 22C97.5 24 98 28 101 31.5C104.5 35 103 38 105 41C106 45 104 47 100 47' fill='none'/%3E%3Cpath d='M78 47C78 41 83 37 89 37.5' fill='none' stroke-width='1.4'/%3E%3Cpath d='M18 20L18.5 6.5C23.5 7.5 27.5 10.5 30 14.5Z' fill='%2333333A'/%3E%3Cpath d='M42 14.5C44.5 10.5 48.5 7.5 53.5 6.5L54 20Z' fill='%2333333A'/%3E%3Cpath d='M20.8 15.5L21 10.3C23.5 11.3 25.5 12.9 27 15Z' fill='%238B8C97' stroke='none'/%3E%3Cpath d='M45 15C46.5 12.9 48.5 11.3 51 10.3L51.2 15.5Z' fill='%238B8C97' stroke='none'/%3E%3Cpath d='M36 12.5C46.5 12.5 54.5 18 55.5 26L59.5 29L56 31.5L58.5 35.5L54 36.5C51 43.5 44 47.5 36 47.5S21 43.5 18 36.5L13.5 35.5L16 31.5L12.5 29L16.5 26C17.5 18 25.5 12.5 36 12.5Z' fill='%234A4A53'/%3E%3Cpath d='M36 17C38 23 41 26 46.5 28C52 30 53.8 33 54 36.5C51 43.5 44 47.5 36 47.5S21 43.5 18 36.5C18.2 33 20 30 25.5 28C31 26 34 23 36 17Z' fill='%23FFFFFF' stroke='none'/%3E%3Cpath d='M36 12.5C46.5 12.5 54.5 18 55.5 26L59.5 29L56 31.5L58.5 35.5L54 36.5C51 43.5 44 47.5 36 47.5S21 43.5 18 36.5L13.5 35.5L16 31.5L12.5 29L16.5 26C17.5 18 25.5 12.5 36 12.5Z' fill='none'/%3E%3Cpath d='M22.5 32Q26 35.5 29.8 32.5M49.5 32Q46 35.5 42.2 32.5' fill='none' stroke-width='1.9'/%3E%3Cpath d='M33.8 35.6H38.2L36 38Z' fill='%23D9949E' stroke-width='1.1'/%3E%3Cpath d='M36 38V39.3M36 39.3Q33.8 42 31.6 40.3M36 39.3Q38.2 42 40.4 40.3' fill='none' stroke-width='1.3'/%3E%3Cpath d='M24 50.5C21.5 50.5 21 46.5 24 45.3H33C36 46.5 35.5 50.5 33 50.5ZM40 50.5C37.5 50.5 37 46.5 40 45.3H49C52 46.5 51.5 50.5 49 50.5Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E"); }
   :root[data-theme][data-skin="pofi"] {
-    --bg: #F7F7F8; --bg-a: #F7F7F8; --bg-b: #DADADF; --frame-bg: #D4D4D9;
-    --card: #FFFFFF; --card-2: rgba(32, 32, 36, .05); --text: #202024; --muted: #6F6F78; --line: rgba(32, 32, 36, .08); --check: rgba(32, 32, 36, .2);
-    --accent: #4A4A52; --accent-soft: rgba(40, 40, 46, .09); --citrus: #4A4A52; --glow: #A4A4AE; --on: 32, 32, 36;
-    --danger: #9A4F5A; --danger-soft: #F4E6E8; --nav-bg: rgba(252, 252, 253, .8);
-    --edge: 0 0 0 1px rgba(32, 32, 36, .07), 0 10px 24px -18px rgba(32, 32, 36, .3);
-    --bar-bg: rgba(252, 252, 253, .8); --bar-ink: rgba(32, 32, 36, .62); --bar-hi: #202024; --bar-pill: #26262B; --bar-on: #FFFFFF;
-    --bar-edge: rgba(32, 32, 36, .09); --bar-shadow: rgba(20, 20, 24, .3); --bar-glass: rgba(32, 32, 36, .14);
-    --pop: #FFFFFF; --pop-2: #F0F0F2; --gr-bp: #5C5C66;
+    --bg: #FFFFFF; --bg-a: #FFFFFF; --bg-b: #BCBDC7; --zemin-orta: #E6E6EB; --frame-bg: #CFCFD6; --on: 27, 27, 32; --golge: 30, 30, 38; --dost-sag: 22px;
+    --card: #FFFFFF; --card-2: rgba(27, 27, 32, .065); --text: #1B1B20; --muted: #4E4E58; --line: rgba(27, 27, 32, .09); --check: rgba(27, 27, 32, .26);
+    --ana: #1F1F24; --ana-ink: #FFFFFF; --accent: #3A3A43; --accent-soft: rgba(27, 27, 32, .065); --citrus: #3A3A43; --glow: #9A9BA8; --danger: #96303F; --danger-soft: #F6E3E6; --nav-bg: #FFFFFF;
+    --edge: 0 0 0 1px rgba(30, 30, 38, .1), 0 12px 26px -18px rgba(30, 30, 38, .5); --pop: #FFFFFF; --pop-2: #EFEFF2; --gr-bp: #26262E; --gr-koyu: 1.7;
+    --bar-bg: rgba(29, 29, 34, .9); --bar-ink: rgba(255, 255, 255, .74); --bar-hi: #FFFFFF; --bar-pill: #FFFFFF; --bar-on: #1F1F24; --bar-edge: rgba(255, 255, 255, .1); --bar-shadow: rgba(20, 20, 26, .6); --bar-sheen: rgba(255, 255, 255, .16); --bar-glass: rgba(255, 255, 255, .3);
   }
-  :root[data-skin="pofi"] .modal-bg { background: rgba(32, 32, 36, .34); }
-  :root[data-skin="pofi"] .sheet { background: color-mix(in srgb, #FFFFFF 62%, transparent); border-top-color: rgba(32, 32, 36, .08); }
-  :root[data-skin="pofi"] .fgo { box-shadow: 0 10px 24px -14px rgba(32, 32, 36, .45); }
+  .tk.pofi { --k1: #FFFFFF; --k2: #BCBDC7; --kt: #1B1B20; --kc: #3A3A43; --ko: 27, 27, 32; --kd: #FFFFFF; background: linear-gradient(180deg, var(--k1), #E6E6EB 50%, var(--k2)); } .tk.pofi > em { background: #1F1F24; }
+  .tp.pofi .tp-shot { background: linear-gradient(180deg, #FFFFFF, #BCBDC7) !important; } .tp.pofi .tp-shot i { background: rgba(27, 27, 32, .13); } .tp.pofi .tp-shot i:nth-child(1) { background: #1F1F24; } .tp.pofi .tp-shot em { background: #FFFFFF; }
+  /* Fox: pastel turuncu geçiş, uyuyan tilki */
+  :root[data-theme][data-skin="fox"], .tk.fox, .tp.fox { --dost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg stroke='%234A2612' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M34 47C26 30 36 12 58 11C88 10 109 25 108 41C108 45 105 47 100 47Z' fill='%23F2914A'/%3E%3Cpath d='M58 11C88 10 109 25 108 41C108 45 105 47 100 47H72C92 44 98 24 72 12.5C67 11.3 62 10.9 58 11Z' fill='%23DE7431' stroke='none'/%3E%3Cpath d='M34 47C26 30 36 12 58 11C88 10 109 25 108 41C108 45 105 47 100 47' fill='none'/%3E%3Cpath d='M17.5 26L15 8.5C21 10 26 14 29 19.5Z' fill='%23F2914A'/%3E%3Cpath d='M19 21L18 13C21 14.5 23.5 17 25 19.7Z' fill='%236B3418' stroke='none'/%3E%3Cpath d='M44 19C46.5 13.5 51 9.5 57 8L55 26Z' fill='%23F2914A'/%3E%3Cpath d='M47.6 19.5C49.2 16.3 51.4 14 54.2 12.6L53.2 21Z' fill='%236B3418' stroke='none'/%3E%3Cpath d='M13 30.5C14 21.5 24 17 36 17S58 21.5 59 30.5C57 36.5 47 41 42.5 45.5C39.5 48.7 32.5 48.7 29.5 45.5C25 41 15 36.5 13 30.5Z' fill='%23F7A05A'/%3E%3Cpath d='M13.2 31C21 29.5 30 33 32.5 40.5H39.5C42 33 51 29.5 58.8 31C56.5 36.7 47 41 42.5 45.5C39.5 48.7 32.5 48.7 29.5 45.5C25 41 15.5 36.7 13.2 31Z' fill='%23FFF3E2' stroke='none'/%3E%3Cpath d='M13 30.5C14 21.5 24 17 36 17S58 21.5 59 30.5C57 36.5 47 41 42.5 45.5C39.5 48.7 32.5 48.7 29.5 45.5C25 41 15 36.5 13 30.5Z' fill='none'/%3E%3Cpath d='M21.5 30Q25 33.8 28.8 31.2M50.5 30Q47 33.8 43.2 31.2' fill='none' stroke-width='1.9'/%3E%3Cpath d='M112 32C119 45 104 53 84 52.5C70 52 58 51 49 45.5C55 38 66 36.5 76 38C90 40 100 38 104 28C108 28 110.5 29.3 112 32Z' fill='%23F7A05A'/%3E%3Cpath d='M49 45.5C54 39.3 62 37.2 70 37.4L66.5 41.2L71 43.2L67 46.3L71.5 48.6L69.5 51.7C61.5 51 55 49.2 49 45.5Z' fill='%23FFF3E2' stroke-width='1.3'/%3E%3Cpath d='M33 42.3Q36 40.8 39 42.3Q38 45.6 36 45.8Q34 45.6 33 42.3Z' fill='%233A1D0C' stroke='none'/%3E%3C/g%3E%3C/svg%3E"); }
+  :root[data-theme][data-skin="fox"] {
+    --bg: #FFF4E7; --bg-a: #FFF4E7; --bg-b: #FFCB9E; --zemin-orta: #FFE2C6; --frame-bg: #F0D2B6; --on: 59, 32, 16; --golge: 176, 82, 24; --dost-sag: 20px;
+    --card: #FFFBF6; --card-2: rgba(255, 147, 80, .16); --text: #3B2010; --muted: #784B2E; --line: rgba(59, 32, 16, .09); --check: rgba(59, 32, 16, .26);
+    --ana: #FF9350; --ana-ink: #381A09; --accent: #9F3F0B; --accent-soft: rgba(255, 147, 80, .16); --citrus: #9F3F0B; --glow: #FFA556; --danger: #A8301F; --danger-soft: #FFE2D8; --nav-bg: #FFFAF4;
+    --edge: 0 0 0 1px rgba(176, 82, 24, .1), 0 12px 26px -18px rgba(176, 82, 24, .5); --pop: #FFFAF4; --pop-2: #FFECDA; --gr-bp: #8F3606; --gr-koyu: 1.7;
+    --bar-bg: rgba(255, 248, 240, .88); --bar-ink: rgba(59, 32, 16, .66); --bar-hi: #3B2010; --bar-pill: #FF9350; --bar-on: #381A09; --bar-edge: rgba(176, 82, 24, .14); --bar-shadow: rgba(176, 82, 24, .5); --bar-glass: rgba(255, 147, 80, .3);
+  }
+  .tk.fox { --k1: #FFF4E7; --k2: #FFCB9E; --kt: #3B2010; --kc: #9F3F0B; --ko: 59, 32, 16; --kd: #381A09; background: linear-gradient(180deg, var(--k1), #FFE2C6 50%, var(--k2)); } .tk.fox > em { background: #FF9350; }
+  .tp.fox .tp-shot { background: linear-gradient(180deg, #FFF4E7, #FFCB9E) !important; } .tp.fox .tp-shot i { background: rgba(59, 32, 16, .13); } .tp.fox .tp-shot i:nth-child(1) { background: #FF9350; } .tp.fox .tp-shot em { background: #FFFBF6; }
+  /* Ailuro: yumuşak pembe geçiş, patisini sarkıtan kedi */
+  :root[data-theme][data-skin="ailuro"], .tk.ailuro, .tp.ailuro { --dost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg stroke='%235E2C46' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M100 38C108 41 110 48 107 54C104.5 59.5 97 61 94.5 57C93 54 96 52 98 54C100 55.5 102.5 53 102.5 50C102.5 46.5 99 45.5 95 45.5Z' fill='%23E88FAE'/%3E%3Cpath d='M36 47C36 38 44 33 56 32C66 31 72 21 86 21C100 21 108 31 107 41C106.7 45 104 47 100 47Z' fill='%23FCDDE6'/%3E%3Cpath d='M86 21C100 21 108 31 107 41C106.7 45 104 47 100 47H84C98 43 100 29 86 21Z' fill='%23F4BDCD' stroke='none'/%3E%3Cpath d='M36 47C36 38 44 33 56 32C66 31 72 21 86 21C100 21 108 31 107 41C106.7 45 104 47 100 47' fill='none'/%3E%3Cpath d='M74 47C72 39 78 32.5 86 33.5' fill='none' stroke-width='1.4'/%3E%3Cpath d='M84 47C80 47 79.5 51.5 83.5 51.5H94C98 51.5 98 47 94 47Z' fill='%23F0A3BC'/%3E%3Cpath d='M46 40C54 40 59.5 44 59.5 51C59.5 58.3 50.5 58.6 50 52.5C49.8 49.5 47 47.5 42 47Z' fill='%23FCDDE6'/%3E%3Cpath d='M50 52C51.5 49.8 57.8 49.8 59.5 51.5C59.3 58.3 50.5 58.6 50 52Z' fill='%23F0A3BC' stroke='none'/%3E%3Cpath d='M46 40C54 40 59.5 44 59.5 51C59.5 58.3 50.5 58.6 50 52.5C49.8 49.5 47 47.5 42 47' fill='none'/%3E%3Cpath d='M53.2 56.5V54.2M56.3 56.5V54.2' fill='none' stroke-width='1.1'/%3E%3Cpath d='M14.5 24L11.5 7C18 8.5 23 12.5 26 17.5Z' fill='%23E88FAE'/%3E%3Cpath d='M40 16.5C42.5 11.5 47 7.5 53 6L51.5 23.5Z' fill='%23E88FAE'/%3E%3Cpath d='M16.5 18.5L15.3 11.6C18.5 13 21 15.2 22.7 17.8Z' fill='%23C25C82' stroke='none'/%3E%3Cpath d='M43.7 16.7C45.3 14 47.3 12 50 10.7L49.2 18Z' fill='%23C25C82' stroke='none'/%3E%3Cpath d='M33 14.5C44.5 14 53.5 20.5 54 29.5C54.5 39.5 45 46 34 46.5C22.5 47 12.5 41 12 31C11.5 21.5 21 15 33 14.5Z' fill='%23FDE6ED'/%3E%3Cpath d='M33 33C38 32.5 42 35.5 42.2 39.5C42.3 43.5 38.5 46.2 34 46.5C29 46.7 25 44.3 24.8 40.3C24.6 36.3 28 33.3 33 33Z' fill='%23F4B3C7' stroke='none'/%3E%3Cpath d='M33 14.5C44.5 14 53.5 20.5 54 29.5C54.5 39.5 45 46 34 46.5C22.5 47 12.5 41 12 31C11.5 21.5 21 15 33 14.5Z' fill='none'/%3E%3Cellipse cx='23' cy='29.5' rx='3' ry='3.7' fill='%234A2336' stroke='none'/%3E%3Cellipse cx='43.5' cy='28.5' rx='3' ry='3.7' fill='%234A2336' stroke='none'/%3E%3Ccircle cx='24.2' cy='28' r='1.15' fill='%23fff' stroke='none'/%3E%3Ccircle cx='44.7' cy='27' r='1.15' fill='%23fff' stroke='none'/%3E%3Cpath d='M31.2 35.2L35.6 35L33.5 37.6Z' fill='%23C25C82' stroke-width='1'/%3E%3Cpath d='M33.5 37.6V38.8M33.5 38.8Q31.4 41.3 29.2 39.7M33.5 38.8Q35.7 41.1 37.8 39.4' fill='none' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E"); }
   :root[data-theme][data-skin="ailuro"] {
-    --bg: #FCF2F5; --bg-a: #FCF2F5; --bg-b: #F4E0E7; --frame-bg: #ECD8DF;
-    --card: #FFFCFD; --card-2: rgba(68, 40, 58, .05); --text: #44283A; --muted: #92707F; --line: rgba(68, 40, 58, .08); --check: rgba(68, 40, 58, .2);
-    --accent: #B5577A; --accent-soft: rgba(236, 150, 180, .22); --citrus: #B5577A; --glow: #F2A8C0; --on: 68, 40, 58;
-    --danger: #B0505F; --danger-soft: #FBE3E7; --nav-bg: rgba(255, 248, 250, .8);
-    --edge: 0 0 0 1px rgba(68, 40, 58, .07), 0 10px 24px -18px rgba(68, 40, 58, .3);
-    --bar-bg: rgba(255, 248, 250, .8); --bar-ink: rgba(68, 40, 58, .62); --bar-hi: #44283A; --bar-pill: #C3668A; --bar-on: #FFFCFD;
-    --bar-edge: rgba(68, 40, 58, .09); --bar-shadow: rgba(150, 70, 100, .28); --bar-glass: rgba(68, 40, 58, .14);
-    --pop: #FFFAFB; --pop-2: #F8EAEF; --gr-bp: #D27494;
+    --bg: #FFF5F8; --bg-a: #FFF5F8; --bg-b: #FAC6D7; --zemin-orta: #FFE0EA; --frame-bg: #F0CFDB; --on: 64, 25, 44; --golge: 190, 60, 110; --dost-sag: 20px;
+    --card: #FFFBFC; --card-2: rgba(245, 120, 162, .14); --text: #40192C; --muted: #7F4259; --line: rgba(64, 25, 44, .09); --check: rgba(64, 25, 44, .26);
+    --ana: #F58AAE; --ana-ink: #3D1428; --accent: #A92A55; --accent-soft: rgba(245, 120, 162, .14); --citrus: #A92A55; --glow: #F99DBC; --danger: #A8243F; --danger-soft: #FFE0E7; --nav-bg: #FFFAFC;
+    --edge: 0 0 0 1px rgba(190, 60, 110, .1), 0 12px 26px -18px rgba(190, 60, 110, .5); --pop: #FFFAFC; --pop-2: #FFEAF1; --gr-bp: #961E48; --gr-koyu: 1.7;
+    --bar-bg: rgba(255, 248, 251, .88); --bar-ink: rgba(64, 25, 44, .66); --bar-hi: #40192C; --bar-pill: #F58AAE; --bar-on: #3D1428; --bar-edge: rgba(190, 60, 110, .13); --bar-shadow: rgba(190, 60, 110, .42); --bar-glass: rgba(245, 138, 174, .3);
   }
-  :root[data-skin="ailuro"] .modal-bg { background: rgba(68, 40, 58, .34); }
-  :root[data-skin="ailuro"] .sheet { background: color-mix(in srgb, #FFFCFD 62%, transparent); border-top-color: rgba(68, 40, 58, .08); }
-  :root[data-skin="ailuro"] .fgo { box-shadow: 0 10px 24px -14px rgba(68, 40, 58, .45); }
-  /* Tema kartları */
-  .tp.fox .tp-shot { --gc: #FCF4EC; --gl: rgba(69, 48, 31, .07); background: linear-gradient(180deg, #FCF4EC, #F5E0CC) !important; }
-  .tp.pofi .tp-shot { --gc: #F7F7F8; --gl: rgba(32, 32, 36, .07); background: linear-gradient(180deg, #FDFDFD, #D3D3D9) !important; }
-  .tp.ailuro .tp-shot { --gc: #FCF2F5; --gl: rgba(68, 40, 58, .07); background: linear-gradient(180deg, #FDF5F7, #F2DAE3) !important; }
-  .tp.fox .tp-shot i, .tp.pofi .tp-shot i, .tp.ailuro .tp-shot i { background: rgba(40, 30, 30, .1); }
-  .tp.fox .tp-shot i:nth-child(1) { background: #D9824E; }
-  .tp.pofi .tp-shot i:nth-child(1) { background: #26262B; }
-  .tp.ailuro .tp-shot i:nth-child(1) { background: #D27494; }
+  .tk.ailuro { --k1: #FFF5F8; --k2: #FAC6D7; --kt: #40192C; --kc: #A92A55; --ko: 64, 25, 44; --kd: #3D1428; background: linear-gradient(180deg, var(--k1), #FFE0EA 50%, var(--k2)); } .tk.ailuro > em { background: #F58AAE; }
+  .tp.ailuro .tp-shot { background: linear-gradient(180deg, #FFF5F8, #FAC6D7) !important; } .tp.ailuro .tp-shot i { background: rgba(64, 25, 44, .13); } .tp.ailuro .tp-shot i:nth-child(1) { background: #F58AAE; } .tp.ailuro .tp-shot em { background: #FFFBFC; }
+  /* TEMA-SON */
   .tp.fox .tp-shot em, .tp.pofi .tp-shot em, .tp.ailuro .tp-shot em { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
   /* Pencerelerdeki tarih/saat alanları dar ekranda pencereyi genişletmesin */
   .modal { grid-template-columns: minmax(0, 360px); justify-content: center; }
   .msheet { min-width: 0; }
   .msheet .row > *, .msheet input { min-width: 0; }
+  /* Alt barın arkası: liste yazıları barın içinden ve altından görünmesin, yumuşakça kaybolsun */
+  .device::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: calc(var(--alt, 26px) + 84px); pointer-events: none;
+    border-radius: 0 0 var(--kose, 0px) var(--kose, 0px); background: linear-gradient(to top, var(--bg-b) 62%, transparent); }
+  @media (hover: hover) and (pointer: fine) { .device { --kose: 47px; } }
+  /* ===== Sade görünüm: az yazı boyu, tek parça listeler, çerçevesiz ikincil düğmeler =====
+     Ana boylar: başlık 26, bölüm 15, satır 15, açıklama 13. Dokunma alanları 44px'in altına inmez. */
+  .page-head h1 { font-size: 26px; }
+  #greeting, #p-home #greeting, .ph-title { margin-top: 12px; }
+  .ust-sinav b { font-size: 15px; } .ust-sinav small { font-size: 12.5px; }
+  .top-row .plus-btn { width: 40px; height: 40px; }
+  .puan-chip, :root[data-theme="light"] .puan-chip { height: 44px; padding: 0 6px; background: none; box-shadow: none; }
+  .sheet-head h2, .section-title { font: 500 15px/1.3 var(--display); letter-spacing: -.03em; text-transform: none; color: var(--text); }
+  .ders-seg button, .focus-seg button, .tfilter button { position: relative; height: 40px; padding-top: 0; padding-bottom: 0; font-size: 13.5px; }
+  .ders-seg button::after, .focus-seg button::after, .tfilter button::after { content: ""; position: absolute; inset: -4px 0; }
+  /* Satırlar tek kutuda, aralarında ince çizgi */
+  .toplu { gap: 0; overflow: hidden; border-radius: 22px; background: var(--card); box-shadow: var(--edge); }
+  .toplu:empty { display: none; }
+  .top-sheet .toplu { background: var(--card-2); box-shadow: none; }
+  .toplu > .item, .toplu > .ses, .toplu > .empty { min-height: 58px; padding: 10px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .toplu > .empty { display: grid; place-items: center; padding: 22px 16px; }
+  .toplu > :is(.item, .ses, .empty, .tumu) + * { box-shadow: inset 0 1px 0 rgba(var(--on), .08); }
+  .toplu > * > .sil { left: 100%; width: 92px; border-radius: 0; }
+  .item .title, .ses .title { font-size: 15px; font-weight: 500; } .exam-card .title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .item .meta, .ses .meta { font-size: 13px; }
+  .exam-days span, .slot-time { font-size: 12px; }
+  .tumu { width: 100%; min-height: 48px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .add-slot { min-height: 48px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--citrus); font-size: 14.5px; }
+  /* Ana sayfa: Odaklan tek dolu düğme */
+  .fgo { height: 54px; }
+  .fgo-wrap .fgar, .fgo-wrap .ftoday { width: 64px; height: 54px; }
+  .fgo-wrap .fgar:not(.hazir), .fgo-wrap .ftoday { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Dersler */
+  .top-sheet.open { margin-bottom: 16px; }
+  .lesson .tag { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .lesson.now { padding: 14px 16px; border: 0; }
+  /* Hava: tek satır, dokununca ayrıntı */
+  .wx-oz { width: 100%; min-height: 58px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-radius: 22px; background: var(--card); box-shadow: var(--edge); color: var(--text); font-size: 15px; text-align: left; }
+  .wx-oz b { font-size: 18px; font-weight: 600; letter-spacing: -.05em; }
+  .wx-oz span { flex: 1; min-width: 0; line-height: 1.3; }
+  .wx-oz small { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--muted); }
+  .wx-oz svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); transition: transform .3s; }
+  .wx-oz[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .wx-oz + .card { margin-top: 8px; }
+  /* Odak: sıfırla ve bitir ancak süre başlayınca */
+  .fctrl .fbtn:not(.main) { transition: opacity .25s, visibility .25s, transform .2s; }
+  .fctrl:not(.bas) .fbtn:not(.main) { opacity: 0; visibility: hidden; }
+  .fadj { width: 44px; height: 44px; background: none; }
+  .fozet { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+  .fozet b { margin-left: 3px; font-size: 14px; font-weight: 600; letter-spacing: -.05em; color: var(--text); }
+  :root[data-theme="snow"] #p-tasks .task-sheet { margin-top: 56px; }
+  @media (max-width: 389px) { .ders-seg { gap: 0; } .ders-seg button { padding: 0 8px; } }
   @media (max-width: 359px) {
+    .ders-seg { gap: 0; } .ders-seg button { padding: 0 5px; font-size: 12.5px; }
+    .device .ftoast { width: max-content; max-width: calc(100% - 24px); white-space: normal; text-align: center; font-size: 13px; line-height: 1.35; border-radius: 24px; }
     .fgo-wrap .fgar, .fgo-wrap .ftoday { width: 58px; }
+    .fgo-wrap .fr-txt b { font-size: 13px; } .fgo-wrap .fr-txt i { font-size: 9px; }
     .fgo { flex-shrink: 1; min-width: 0; padding: 0 14px; }
     .frow { gap: 8px; }
     .frow b { font-size: 52px; }
@@ -1105,53 +1205,54 @@
   }
   /* Dar telefonlar (iPhone SE, küçük Android): üst satır yazıları kesilmesin */
   @media (max-width: 389px) {
-    .top-row { gap: 7px; }
-    .top-mid { gap: 12px; }
-    .tb { gap: 6px; }
-    .tb b { font-size: 25px; }
-    .tb span i { font-size: 10.5px; }
-    .tb span { font-size: 11px; }
-    .tb.right span { max-width: 92px; }
-    .top-row .top-btn { width: 34px; height: 34px; }
-    .top-row .top-btn svg { width: 17px; height: 17px; }
+    .top-row { gap: 6px; }
+    .ust-sinav b { font-size: 15px; }
+    .ust-sinav small { font-size: 12px; }
+    .puan-chip { padding: 0 11px 0 8px; gap: 4px; font-size: 12px; }
   }
+  @media (max-width: 339px) { .ust-sinav b { font-size: 13px; } .ust-sinav small { font-size: 11px; } .top-row .plus-btn, .puan-chip { height: 38px; } .top-row .plus-btn { width: 38px; } }
   .fmenu, .ftoast { background: var(--pop-2); border-color: rgba(var(--on), .1); }
-  .fbtn.main { background: rgb(var(--on)); border-color: transparent; color: var(--ink-on); box-shadow: 0 10px 30px -10px rgba(167, 182, 242, .5); }
+  .fbtn.main { background: var(--ana); border-color: transparent; color: var(--ana-ink); box-shadow: 0 10px 30px -10px rgba(167, 182, 242, .5); }
   /* ===== Telefon kabuğu =====
      Belge hiç kaymaz; .device ekrana sabit, yalnızca .phone kayar. Bar ve pencereler .device'a göre durur.
      (Eskiden belge kayıyordu: sayfa geçişinde yana taşan içerik ekranı büyütüp barı zıplatıyordu.) */
   @media not ((hover: hover) and (pointer: fine)) {
+    /* --alt: barın ekranın altına uzaklığı. iPhone'un ana ekran çizgisinin hemen üstü; çizgi yoksa 14px */
+    :root { --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom); --alt: max(14px, calc(var(--sab) - 11px)); }
+    /* iPhone uygulamayı durum çubuğu kadar kısa açtıysa (bkz. "ekran boyu" kodu) */
+    :root.kisa { min-height: calc(100% + var(--sat)); }
+    :root.kisa-kaldi { --alt: 6px; }
     html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
     .device { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--bg-b); }
     .phone { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .phone::-webkit-scrollbar { display: none; }
-    .app { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
-    .sheet { margin-bottom: calc(-110px - env(safe-area-inset-bottom)); padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
-    .prog-sheet { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
-    .device .nav, .device .subnav, .device .modal, .device .splash, .device .onb, .device .ftoast, .device .snow-layer { position: absolute; }
+    .device .nav { bottom: var(--alt); }
+    .app { padding-bottom: calc(96px + var(--alt)); }
+    .sheet { margin-bottom: calc(-96px - var(--alt)); padding-bottom: calc(106px + var(--alt)); }
+    .device .onb-foot { padding-bottom: calc(16px + var(--alt)); }
+    .device .nav, .device .modal, .device .splash, .device .onb, .device .ftoast, .device .snow-layer { position: absolute; }
     /* iPhone, 16px'ten küçük yazı alanına dokununca sayfayı yakınlaştırıp öyle bırakıyor */
     .device input, .device select, .device textarea { font-size: 16px; }
     /* Klavye açıkken bar gizlenir, pencere klavyenin üstünde kalan alana ortalanır */
     .nav { transition: opacity .2s ease; }
-    .klavye .device .nav, .klavye .device .subnav { opacity: 0; pointer-events: none; }
+    .klavye .device .nav { opacity: 0; pointer-events: none; }
     .klavye .device .modal { padding-bottom: calc(20px + var(--kb, 0px)); }
     .klavye .device .msheet { max-height: calc(100vh - 40px - var(--kb, 0px)); overflow-y: auto; overscroll-behavior: contain; }
     /* Akıcılık: bulanıklık yalnızca barlarda kalsın, o da sürüklerken değişmesin */
     :root, :root[data-theme] { --blur: none; }
-    .device .sheet, .device .puan-chip, .device .modal-bg { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .device .subnav:not(.show) { visibility: hidden; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .device .nav.scrubbing, .device .subnav.scrubbing { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
-    .device .nav.scrubbing .nav-pill, .device .subnav.scrubbing button.on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .device .sheet, .device .modal-bg { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .device .nav.scrubbing { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+    .device .nav.scrubbing .nav-pill { -webkit-backdrop-filter: none; backdrop-filter: none; }
     .device .nav-pill { transition: transform .32s cubic-bezier(.3, 1.2, .5, 1), background .2s; will-change: transform; }
     .page.from-right, .page.from-left, .sub.from-right, .sub.from-left { animation-duration: .24s; }
     /* Araba sahnesi: boştayken sürekli çizim yok, gece/akşam tonu katman katman değil tek seferde */
-    .device .gr-yildiz i, .device .gr-ic .bp, .device .gr-isin.on { animation: none; }
-    .device .gr-ic .bp { opacity: .8; }
+    .device .gr-yildiz i, .device .gr-ic .sr, .device .gr-isin.on { animation: none; }
     .device [data-vakit] .gr-ic > .gr-g:not(.gr-glow) { filter: none; }
     .device [data-vakit="gece"] .gr-ic { filter: brightness(.86) saturate(.92); }
     .device [data-vakit="aksam"] .gr-ic { filter: sepia(.1) saturate(1.05); }
     div.device .gr-inc { border-radius: 0; }
-    .device .gr-inc-ust { padding-top: calc(16px + env(safe-area-inset-top)); }
+    .device .gr-inc-ust { padding-top: calc(16px + var(--sat)); }
+    :root { --kh: calc(74px + var(--sat)); }
   }
 </style>
 </head>
@@ -1160,6 +1261,7 @@
 <div class="notch"></div>
 <div class="home-bar"></div>
 <canvas class="snow-layer" id="snow" aria-hidden="true"></canvas>
+<div class="tema-zemin" aria-hidden="true"></div>
 <div class="phone" id="phone">
 <div class="app">
 
@@ -1169,19 +1271,16 @@
     <div class="home-scene" id="home-scene" aria-hidden="true"><canvas class="hero-snow" id="hero-snow"></canvas></div>
     <div class="page-head">
       <div class="top-row">
-        <button class="top-btn avatar-btn js-avatar" data-go="account" aria-label="Hesap" title="Hesap"></button>
-        <div class="top-mid">
-          <div class="tb"><b class="js-d-day"></b><span class="js-d-rest"></span></div>
-          <div class="tb right" data-open="countdown-modal" role="button" title="Sınav sayacını ayarla"><b class="js-exam-days">–</b><span class="js-exam-label">sınava gün kaldı</span></div>
-        </div>
+        <button class="ust-sinav" type="button" data-open="countdown-modal" title="Sınav sayacını ayarla"><b class="js-sinav"></b><small class="js-tarih"></small></button>
+        <button class="ust-abone" type="button" data-open="abone-modal"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg><span>Abone ol</span></button>
+        <button class="puan-chip" type="button" data-go="account" aria-label="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b class="js-puan">0</b></button>
         <button class="top-btn plus-btn" data-quick-add aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
       <h1 id="greeting">Merhaba</h1>
-      <button class="puan-chip" type="button" data-go="account" aria-label="Puanın · Hesap" title="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b id="puan-chip-n">0</b><span>puan</span></button>
     </div>
-    <!-- Konsept alanı: araba projesi (araba/garaj.js). Toplam çalışmayla 10 adımda kurulur, bitince garaja gider. -->
+    <!-- Konsept alanı: araba projesi (araba/garaj.js). Toplam çalışmayla 120 parçada kurulur, bitince garaja gider. -->
     <div class="concept araba-alan araba" id="araba-area"></div>
     <!-- Odak sürerken karakterin altında beliren kutucuk -->
     <div class="fcard" id="fcard" role="button" tabindex="0" aria-label="Odak ekranına git">
@@ -1201,12 +1300,12 @@
         <span class="fgo-small"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.3-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Odaklan</span>
       </button>
       <button class="ftoday" type="button" id="ftoday" aria-label="Bugünkü çalışma süresi ve günlük hedef">
-        <span class="fr-txt"><b id="ftoday-t">0</b><small id="ftoday-u">dk</small></span>
+        <span class="fr-txt"><b><span id="ftoday-t">0</span> <i id="ftoday-u">dk</i></b><small>bugün</small></span>
       </button>
     </div>
     <div class="sheet">
       <div class="sheet-head"><h2>Görevler</h2></div>
-      <div class="list" id="home-list"></div>
+      <div class="list toplu" id="home-list"></div>
     </div>
   </section>
 
@@ -1216,36 +1315,37 @@
     <div class="top-sheet open" id="top-sheet">
       <div class="page-head">
       <div class="top-row">
-        <button class="top-btn avatar-btn js-avatar" data-go="account" aria-label="Hesap" title="Hesap"></button>
-        <div class="top-mid">
-          <div class="tb"><b class="js-d-day"></b><span class="js-d-rest"></span></div>
-          <div class="tb right" data-open="countdown-modal" role="button" title="Sınav sayacını ayarla"><b class="js-exam-days">–</b><span class="js-exam-label">sınava gün kaldı</span></div>
-        </div>
+        <button class="ust-sinav" type="button" data-open="countdown-modal" title="Sınav sayacını ayarla"><b class="js-sinav"></b><small class="js-tarih"></small></button>
+        <button class="ust-abone" type="button" data-open="abone-modal"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg><span>Abone ol</span></button>
+        <button class="puan-chip" type="button" data-go="account" aria-label="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b class="js-puan">0</b></button>
         <button class="top-btn plus-btn" data-quick-add aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
-      <div class="ph-title"><h1>Dersler</h1></div></div>
+      <div class="ph-title"><h1>Dersler</h1></div>
+      <div class="seg ders-seg" id="course-tabs">
+        <button type="button" data-s="today" class="on" aria-pressed="true">Bugün</button>
+        <button type="button" data-s="program" aria-pressed="false">Program</button>
+        <button type="button" data-s="abs" aria-pressed="false">Devamsızlık</button>
+        <button type="button" data-s="exams" aria-pressed="false">Sınavlar</button>
+      </div></div>
       <div class="lesson-stack" id="lesson-stack"></div>
       <div class="exam-stack">
-        <div class="sheet-head"><h2>Sınavlar</h2></div>
-        <div class="list" id="exam-list"></div>
+        <div class="list toplu" id="exam-list"></div>
         <button class="add-slot" type="button" data-open="exam-modal"><span>+</span> Sınav ekle</button>
       </div>
     </div>
 
     <!-- Bugün -->
     <div class="sub on" id="s-today">
-      <div class="section-title">Hava durumu</div>
       <div id="weather"></div>
     </div>
 
     <!-- Program -->
     <div class="sub" id="s-program">
       <div class="sheet prog-sheet">
-        <div class="sheet-head"><h2>Program</h2></div>
         <div class="day-chips" id="day-chips"></div>
-        <div class="list" id="program-list"></div>
+        <div class="list toplu" id="program-list"></div>
         <button class="add-slot" id="open-slot" type="button"><span>+</span> Ders ekle</button>
       </div>
     </div>
@@ -1258,7 +1358,7 @@
     <!-- Sınavlar -->
     <div class="sub" id="s-exams">
       <div class="section-title" style="margin-top:8px">Sınav dönemleri</div>
-      <div class="list" id="period-list"></div>
+      <div class="list toplu" id="period-list"></div>
       <button class="add-slot" type="button" data-open="period-modal"><span>+</span> Dönem ekle</button>
     </div>
   </section>
@@ -1267,18 +1367,15 @@
   <section class="page" id="p-tasks">
     <div class="page-head">
       <div class="top-row">
-        <button class="top-btn avatar-btn js-avatar" data-go="account" aria-label="Hesap" title="Hesap"></button>
-        <div class="top-mid">
-          <div class="tb"><b class="js-d-day"></b><span class="js-d-rest"></span></div>
-          <div class="tb right" data-open="countdown-modal" role="button" title="Sınav sayacını ayarla"><b class="js-exam-days">–</b><span class="js-exam-label">sınava gün kaldı</span></div>
-        </div>
+        <button class="ust-sinav" type="button" data-open="countdown-modal" title="Sınav sayacını ayarla"><b class="js-sinav"></b><small class="js-tarih"></small></button>
+        <button class="ust-abone" type="button" data-open="abone-modal"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg><span>Abone ol</span></button>
+        <button class="puan-chip" type="button" data-go="account" aria-label="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b class="js-puan">0</b></button>
         <button class="top-btn plus-btn" data-quick-add aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
       <div class="ph-title"><h1>Görevler</h1></div>
     </div>
-    <button class="add-slot" type="button" data-open="task-modal" style="margin:0 0 14px"><span>+</span> Görev ekle</button>
     <div class="sheet task-sheet">
       <div class="tfilter" id="task-filter">
         <span class="tf-pill" id="tf-pill"></span>
@@ -1286,7 +1383,7 @@
         <button data-f="done">Biten<em id="tf-done"></em></button>
         <button data-f="all">Tümü<em id="tf-all"></em></button>
       </div>
-      <div class="list" id="task-list"></div>
+      <div class="list toplu" id="task-list"></div>
     </div>
   </section>
 
@@ -1294,16 +1391,14 @@
   <section class="page" id="p-focus">
     <div class="page-head">
       <div class="top-row">
-        <button class="top-btn avatar-btn js-avatar" data-go="account" aria-label="Hesap" title="Hesap"></button>
-        <div class="top-mid">
-          <div class="tb"><b class="js-d-day"></b><span class="js-d-rest"></span></div>
-          <div class="tb right" data-open="countdown-modal" role="button" title="Sınav sayacını ayarla"><b class="js-exam-days">–</b><span class="js-exam-label">sınava gün kaldı</span></div>
-        </div>
+        <button class="ust-sinav" type="button" data-open="countdown-modal" title="Sınav sayacını ayarla"><b class="js-sinav"></b><small class="js-tarih"></small></button>
+        <button class="ust-abone" type="button" data-open="abone-modal"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg><span>Abone ol</span></button>
+        <button class="puan-chip" type="button" data-go="account" aria-label="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b class="js-puan">0</b></button>
         <button class="top-btn plus-btn" data-quick-add aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
-      <div class="ph-title"><h1>Odak</h1></div>
+      <div class="ph-title"><h1>Odak</h1><button class="zil-btn on" type="button" id="zil-btn" aria-label="Bitiş zili"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/><path class="yok" d="M4 3l17 18"/></svg></button></div>
     </div>
     <div class="seg focus-seg" id="focus-mode">
       <button data-m="pomo" class="on">Pomodoro</button>
@@ -1333,93 +1428,57 @@
     </div>
     <div class="sheet focus-sheet">
       <div class="sheet-head"><h2>Oturumlar</h2><span id="streak"></span></div>
-      <div class="fstats">
-        <div><b id="fs-today">0</b><span>dk bugün</span></div>
-        <div><b id="fs-count">0</b><span>oturum</span></div>
-        <div><b id="fs-week">0</b><span>dk bu hafta</span></div>
-      </div>
+      <div class="fozet"><span>Bugün <b id="fs-today"></b></span><span>Bu hafta <b id="fs-week"></b></span></div>
       <div class="fweek" id="fs-chart"></div>
-      <div class="list" id="session-list"></div>
+      <div class="list toplu" id="session-list"></div>
     </div>
-    <div class="list" id="session-list"></div>
   </section>
 
   <!-- HESAP -->
   <section class="page" id="p-account">
     <div class="page-head">
       <div class="top-row">
-        <button class="top-btn avatar-btn js-avatar" data-go="account" aria-label="Hesap" title="Hesap"></button>
-        <div class="top-mid">
-          <div class="tb"><b class="js-d-day"></b><span class="js-d-rest"></span></div>
-          <div class="tb right" data-open="countdown-modal" role="button" title="Sınav sayacını ayarla"><b class="js-exam-days">–</b><span class="js-exam-label">sınava gün kaldı</span></div>
-        </div>
+        <button class="ust-sinav" type="button" data-open="countdown-modal" title="Sınav sayacını ayarla"><b class="js-sinav"></b><small class="js-tarih"></small></button>
+        <button class="ust-abone" type="button" data-open="abone-modal"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg><span>Abone ol</span></button>
+        <button class="puan-chip" type="button" data-go="account" aria-label="Puanın"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><b class="js-puan">0</b></button>
         <button class="top-btn plus-btn" data-quick-add aria-label="Hızlı görev ekle" title="Hızlı görev ekle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
       <div class="ph-title"><h1>Hesap</h1></div>
     </div>
-    <div class="card profile">
-      <label class="avatar" title="Profil fotoğrafı seç">
-        <span class="js-avatar-inner" id="avatar">?</span>
-        <span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
-        <input type="file" accept="image/*" id="photo-input" hidden>
-      </label>
-      <div class="grow" style="flex:1">
-        <input class="input" id="name-input" placeholder="Adın" autocomplete="off">
-        <button class="link" id="photo-remove" style="margin-top:8px;display:none">Fotoğrafı kaldır</button>
-      </div>
+    <div class="hs-ben">
+      <label class="avatar" title="Profil fotoğrafı seç"><span class="js-avatar-inner" id="avatar">?</span><input type="file" accept="image/*" id="photo-input" hidden></label>
+      <div class="hs-isim"><input id="name-input" placeholder="Adın" aria-label="Adın" autocomplete="off" maxlength="24"></div>
+      <div class="hs-puan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><b id="kod-bakiye">0</b></div>
     </div>
-    <div class="section-title">Tema</div>
-    <div class="theme-pick" id="theme-seg">
-      <button data-t="dark" class="tp dark" aria-label="Koyu tema">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Koyu</span>
-      </button>
-      <button data-t="light" class="tp light" aria-label="Açık tema">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Açık</span>
-      </button>
-      <button data-t="black" class="tp black" aria-label="Siyah tema">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg>Siyah</span>
-      </button>
-      <button data-t="pofi" class="tp pofi" aria-label="Pofi teması">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5 3.2-5 5.2 0 1.6 1.4 2.3 2.8 1.8 1-.3 1.5-.5 2.2-.5s1.2.2 2.2.5c1.4.5 2.8-.2 2.8-1.8 0-2-2-5.2-5-5.2z"/></svg>Pofi</span>
-      </button>
-      <button data-t="fox" class="tp fox" aria-label="Fox teması">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4l5 4.5h7l5-4.5-1 8.5c-.6 4-4.2 7.5-7.5 7.5s-6.9-3.5-7.5-7.5z"/><path d="M9.5 13h.01M14.5 13h.01M11 16.5l1 .8 1-.8"/></svg>Fox</span>
-      </button>
-      <button data-t="ailuro" class="tp ailuro" aria-label="Ailuro teması">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>Ailuro</span>
-      </button>
-      <button data-t="snow" class="tp snow" aria-label="Yılbaşı teması">
-        <span class="tp-shot"><i></i><i></i><i></i><em></em><b class="flakes"></b></span>
-        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg>Yılbaşı</span>
-      </button>
+    <!-- Fotoğraf varken üstüne dokununca açılır -->
+    <div class="hs-foto" id="foto-menu" hidden><label for="photo-input">Fotoğrafı değiştir</label><button type="button" id="photo-remove">Kaldır</button></div>
+    <button class="hs-abone" type="button" id="abone-btn" data-open="abone-modal">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 21.5a11 11 0 1 1 17 0"/><path d="M14 15l5-5"/></svg>
+      <span><b id="abone-satir"></b><small id="abone-alt"></small></span><em id="abone-durum"></em>
+    </button>
+    <!-- Tema: gerçek ana ekranın küçük önizlemeleri; ortaya gelen uygulanır -->
+    <div class="tk-ser" id="theme-seg" role="group" aria-label="Tema">
+      <button type="button" class="tk dark" data-t="dark" data-ad="Koyu" aria-label="Koyu tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk light" data-t="light" data-ad="Açık" aria-label="Açık tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk black" data-t="black" data-ad="Siyah" aria-label="Siyah tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk pofi" data-t="pofi" data-ad="Pofi" aria-label="Pofi tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk fox" data-t="fox" data-ad="Fox" aria-label="Fox tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk ailuro" data-t="ailuro" data-ad="Ailuro" aria-label="Ailuro tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><em>Odaklan</em></button>
+      <button type="button" class="tk snow" data-t="snow" data-ad="Yılbaşı" aria-label="Yılbaşı tema"><b class="js-sinav"></b><span class="js-selam"></span><img class="tk-oto" alt=""><i class="flakes"></i><em>Odaklan</em></button>
     </div>
-    <div class="section-title">Yedekleme</div>
-    <div class="duo">
-      <button id="backup-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Yedekle</button>
-      <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M7 14l5-5 5 5"/><path d="M5 3h14"/></svg>Yedekten yükle
-        <input type="file" accept="application/json,.json" id="restore-input" hidden></label>
+    <div class="tk-ad" id="tk-ad" aria-live="polite"></div>
+    <div class="hs-isler">
+      <button type="button" id="backup-btn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></i>Yedekle</button>
+      <label><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg></i>Geri yükle<input type="file" accept="application/json,.json" id="restore-input" hidden></label>
     </div>
-    <div class="section-title">Veriler</div>
-    <div class="duo">
-      <button id="demo-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>Örnek veriler</button>
-      <button id="reset-all" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg>Sıfırla</button>
-    </div>
-    <div class="section-title">Puan ve kod</div>
-    <div class="kod-kart">
-      <div class="kod-puan"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></i><span><b id="kod-bakiye">0</b><small id="kod-alt">puan · garajda harcanır</small></span></div>
-      <form class="kod-form" id="kod-form" autocomplete="off">
-        <input class="input" id="kod-input" placeholder="Kod gir" autocapitalize="characters" spellcheck="false">
-        <button class="btn" type="submit">Uygula</button>
-      </form>
-    </div>
+    <form class="kod-form" id="kod-form" autocomplete="off">
+      <input id="kod-input" placeholder="Kod gir" aria-label="Kod" autocapitalize="characters" spellcheck="false">
+      <button type="submit">Uygula</button>
+    </form>
+    <p class="kod-alt" id="kod-alt"></p>
+    <div class="hs-dip"><button type="button" id="demo-btn">Örnek verileri yükle</button><button type="button" id="reset-all">Her şeyi sil</button></div>
   </section>
 </div>
 </div><!-- /.phone -->
@@ -1444,14 +1503,6 @@
   </button>
 </nav>
 
-<!-- DERSLER ALT SEKME BARI -->
-<div class="subnav" id="course-tabs">
-  <span class="seg-pill" id="seg-pill"></span>
-  <button data-s="today" class="on" aria-label="Bugün"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Bugün</span></button>
-  <button data-s="program" aria-label="Program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Program</span></button>
-  <button data-s="abs" aria-label="Devamsızlık"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5M22 8l-5 5"/></svg><span>Devamsızlık</span></button>
-  <button data-s="exams" aria-label="Sınavlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Sınavlar</span></button>
-</div>
 <!-- PROGRAMA DERS EKLE (açılır pencere) -->
 <div class="modal" id="slot-modal" aria-hidden="true">
   <div class="modal-bg" data-close-slot></div>
@@ -1476,12 +1527,27 @@
 <div class="ffill" id="ffill"><i id="ring-bar"></i></div>
 <div class="ftoast" id="ftoast"></div>
 <!-- SINAV SAYACI -->
-<div class="modal" id="garaj-modal" aria-hidden="true">
+<div class="modal" id="garaj-modal" aria-hidden="true" role="dialog" aria-label="Garaj">
+  <div class="msheet garaj-sheet"><div id="garaj-icerik"></div></div>
+</div>
+<!-- ABONELİK: şimdilik yalnızca görünüm, ödeme bağlı değil; ABONNE ve NITRO kodlarıyla açılır. Adlar, fiyatlar ve katlar: PLANLAR -->
+<div class="modal" id="abone-modal" aria-hidden="true" role="dialog" aria-labelledby="abone-ad">
   <div class="modal-bg" data-close></div>
-  <div class="msheet garaj-sheet">
-    <div class="msheet-head"><h2>Garaj</h2><small id="garaj-say"></small></div>
-    <div id="garaj-icerik"></div>
-    <button class="btn ghost" type="button" data-close>Kapat</button>
+  <div class="msheet abn">
+    <svg class="abn-gos" viewBox="0 -14 300 196" role="img" aria-label="25 dakikalık odak: normalde 25, Turbo ile 75, Nitro ile 250 puan">
+      <path class="iz" d="M28 150A122 122 0 0 1 272 150" pathLength="100"/><path class="dol" id="abn-dol" d="M28 150A122 122 0 0 1 272 150" pathLength="100"/>
+      <path class="cz" d="M44.3 133.3L49.3 134.0M48.2 116.9L53.0 118.5M54.7 101.4L59.1 103.7M63.4 87.1L67.5 90.0M74.3 74.3L77.9 77.9M87.1 63.4L90.0 67.5M101.4 54.7L103.7 59.1M116.9 48.2L118.5 53.0M133.3 44.3L134.0 49.3M166.7 44.3L166.0 49.3M183.1 48.2L181.5 53.0M198.6 54.7L196.3 59.1M212.9 63.4L210.0 67.5M225.7 74.3L222.1 77.9M236.6 87.1L232.5 90.0M245.3 101.4L240.9 103.7M251.8 116.9L247.0 118.5M255.7 133.3L250.7 134.0"/><path class="cz k" d="M43.0 150.0L53.0 150.0M150.0 43.0L150.0 53.0M257.0 150.0L247.0 150.0"/>
+      <path class="ibre" id="abn-ibre" d="M10 150H50"/>
+      <text class="say" id="abn-say" x="150" y="118">75</text><text class="alt" x="150" y="142">25 dakikada puan</text>
+      <text class="uc" x="28" y="177">Normal</text><text class="uc" data-p="turbo" x="150" y="0">Turbo</text><text class="uc" data-p="nitro" x="272" y="177">Nitro</text>
+    </svg>
+    <h2 id="abone-ad"></h2>
+    <p id="abone-yazi"></p>
+    <div class="abn-plan" id="abone-plan" role="radiogroup" aria-label="Plan seç"></div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="abone-sol" style="flex:1"></button>
+      <button class="btn" type="button" id="abone-sag" style="flex:1.6"></button>
+    </div>
   </div>
 </div>
 <div class="modal" id="countdown-modal" aria-hidden="true">
@@ -1517,7 +1583,36 @@
   <section class="onb-step">
     <h2>Temanı seç</h2>
     <p>İstediğin zaman Hesap sayfasından değiştirebilirsin.</p>
-    <div class="theme-pick" id="onb-themes"></div>
+    <div class="theme-pick" id="onb-themes">
+      <button data-t="dark" class="tp dark" aria-label="Koyu tema">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Koyu</span>
+      </button>
+      <button data-t="light" class="tp light" aria-label="Açık tema">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Açık</span>
+      </button>
+      <button data-t="black" class="tp black" aria-label="Siyah tema">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg>Siyah</span>
+      </button>
+      <button data-t="pofi" class="tp pofi" aria-label="Pofi teması">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5 3.2-5 5.2 0 1.6 1.4 2.3 2.8 1.8 1-.3 1.5-.5 2.2-.5s1.2.2 2.2.5c1.4.5 2.8-.2 2.8-1.8 0-2-2-5.2-5-5.2z"/></svg>Pofi</span>
+      </button>
+      <button data-t="fox" class="tp fox" aria-label="Fox teması">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4l5 4.5h7l5-4.5-1 8.5c-.6 4-4.2 7.5-7.5 7.5s-6.9-3.5-7.5-7.5z"/><path d="M9.5 13h.01M14.5 13h.01M11 16.5l1 .8 1-.8"/></svg>Fox</span>
+      </button>
+      <button data-t="ailuro" class="tp ailuro" aria-label="Ailuro teması">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>Ailuro</span>
+      </button>
+      <button data-t="snow" class="tp snow" aria-label="Yılbaşı teması">
+        <span class="tp-shot"><i></i><i></i><i></i><em></em><b class="flakes"></b></span>
+        <span class="tp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg>Yılbaşı</span>
+      </button>
+    </div>
   </section>
   <div class="onb-foot">
     <button class="btn ghost" id="onb-back" type="button" hidden>Geri</button>
@@ -1530,6 +1625,7 @@
   <form class="msheet" id="task-form" autocomplete="off">
     <div class="msheet-head"><h2>Görev ekle</h2></div>
     <input class="input" id="task-title" placeholder="Ne yapacaksın?">
+    <div class="course-pick" id="task-courses" role="group" aria-label="Ders"></div>
     <button type="button" class="when-btn" id="task-when-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       <span>Tarih ve saat ekle</span>
@@ -1586,6 +1682,7 @@
 const KEY = "todo-app-v1";
 const COLORS = ["#5b5bf0", "#f0507a", "#f59e0b", "#10b981", "#0ea5e9", "#8b5cf6", "#64748b"];
 const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const gunStr = (t) => { const d = new Date(t); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 /* ?ornek ile açılırsa örnek veriyi (ornek-veri.js) senkron yükleyip çalıştır; veri yazılır ve sayfa yeniden yüklenir */
@@ -1626,10 +1723,9 @@ function goTab(i) {
   });
   window.scrollTo(0, 0); $("phone").scrollTop = 0;
   const inCourses = navBtns[i].dataset.p === "courses";
-  $("course-tabs").classList.toggle("show", inCourses);
   if (inCourses) renderToday();
   if (navBtns[i].dataset.p === "account") kodPuanCiz();
-  drawTimer();
+  drawTimer(); setTimeout(kayIpucu, 700);
 }
 /* Bar üzerinde parmağı kaydırıp bırakınca o sekmeye geç */
 function scrubBar(bar, btns, preview, pick) {
@@ -1660,6 +1756,69 @@ $("nav").addEventListener("click", (e) => {
   goTab(navBtns.indexOf(b));
 });
 
+/* --- Kaydırarak silme: satırı sola çek, sağda çıkan Sil'e dokun --- */
+const SIL_EN = 92;
+let kayAcik = null;
+function kayKapat() {
+  const s = kayAcik; kayAcik = null; if (!s) return;
+  s.style.transform = ""; setTimeout(() => { if (s !== kayAcik && !s.classList.contains("cek")) s.classList.remove("kay"); }, 320);
+}
+function kayAc(s) { if (kayAcik && kayAcik !== s) kayKapat(); kayAcik = s; s.classList.add("kay"); s.style.transform = `translateX(${-SIL_EN}px)`; }
+{
+  let s = null, x0 = 0, y0 = 0, bas = 0, dx = 0, yon = "", yut = false;
+  const kok = $("phone");
+  kok.addEventListener("pointerdown", (e) => {
+    yut = false;
+    if (e.button || e.target.closest(".sil")) return;
+    const r = e.target.closest(".item, .ses");
+    if (kayAcik && r !== kayAcik) { kayKapat(); yut = true; }   // açık satırın dışına dokunmak yalnızca kapatır
+    if (!r || !r.querySelector(":scope > .sil")) return;
+    s = r; x0 = e.clientX; y0 = e.clientY; bas = r === kayAcik ? -SIL_EN : 0; dx = bas; yon = "";
+  });
+  kok.addEventListener("pointermove", (e) => {
+    if (!s) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (!yon) {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      if (Math.abs(my) > Math.abs(mx) || (!bas && mx > 0)) { s = null; return; }
+      yon = "x"; yut = true; s.classList.add("kay", "cek"); try { s.setPointerCapture(e.pointerId); } catch (er) {}
+    }
+    dx = Math.min(0, bas + mx); if (dx < -SIL_EN) dx = -SIL_EN + (dx + SIL_EN) * .3;   // sona gelince direnç
+    s.style.transform = `translateX(${dx}px)`;
+  });
+  const birak = () => {
+    const r = s; s = null; if (!r) return;
+    if (!yon) { if (r === kayAcik) { kayKapat(); yut = true; } return; }
+    r.classList.remove("cek");
+    if (dx < (bas ? -SIL_EN * .7 : -SIL_EN * .4)) kayAc(r); else { kayAcik = r; kayKapat(); }
+  };
+  kok.addEventListener("pointerup", birak); kok.addEventListener("pointercancel", birak);
+  // Kaydırma biterken satırdaki düğmeler tetiklenmesin
+  kok.addEventListener("click", (e) => { if (yut && !e.target.closest(".sil")) { e.stopPropagation(); e.preventDefault(); } yut = false; }, true);
+  // Klavye ve ekran okuyucu: Sil'e odaklanınca satır açılır
+  kok.addEventListener("focusin", (e) => { if (e.target.matches(".sil:focus-visible")) kayAc(e.target.parentElement); });
+  kok.addEventListener("focusout", (e) => { if (e.target.matches(".sil")) kayKapat(); });
+}
+/* İlk listede bir kez: en üstteki satır hafifçe kayıp Sil'i gösterir */
+const KAY_KEY = "cave-kaydir-ipucu";
+function kayIpucu() {
+  try { if (localStorage.getItem(KAY_KEY)) return; } catch (e) { return; }
+  if (document.querySelector(".onb.open, .modal.open, .gr-inc")) return;
+  const s = [...document.querySelectorAll(".page.on .item, .page.on .ses")].find((r) => { const k = r.getBoundingClientRect(); return k.height && r.querySelector(":scope > .sil") && k.top > 0 && k.bottom < $("nav").getBoundingClientRect().top; });
+  if (!s) return;
+  try { localStorage.setItem(KAY_KEY, "1"); } catch (e) {}
+  toast("Silmek için satırı sola kaydır");
+  s.classList.add("kay"); s.style.transform = "translateX(-58px)";
+  setTimeout(() => { if (kayAcik !== s && !s.classList.contains("cek")) { kayAcik = s; kayKapat(); } }, 1100);
+}
+
+/* Listeden sil; bildirimdeki "Geri al" aynı yerine koyar */
+function sil(alan, id, ad) {
+  const s = state, i = s[alan].findIndex((x) => x.id === id); if (i < 0) return;
+  const [x] = s[alan].splice(i, 1);
+  save();
+  toast(`${ad} silindi`, { yazi: "Geri al", fn: () => { if (state !== s) return; s[alan].splice(Math.min(i, s[alan].length), 0, x); save(); } });
+}
 /* ---------- Görev satırı ---------- */
 function taskRow(t) {
   const c = courseOf(t.courseId);
@@ -1674,14 +1833,18 @@ function taskRow(t) {
         ${due ? `<span style="${late ? "color:var(--danger)" : ""}">${due}${t.time ? " · " + t.time : ""}</span>` : ""}
       </div>` : ""}
     </div>
-    <button class="icon-btn" data-del-task="${t.id}" aria-label="Sil">✕</button>
+    ${t.done ? "" : `<button class="odakla" type="button" data-odakla="${t.id}" aria-label="Bu görev için odağı başlat" title="Odaklan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.3-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></button>`}
+    <button class="sil" data-del-task="${t.id}" aria-label="Sil">Sil</button>
   </div>`;
 }
 document.addEventListener("click", (e) => {
   const tg = e.target.closest("[data-toggle]");
-  if (tg) { const t = state.tasks.find((x) => x.id === tg.dataset.toggle); t.done = !t.done; t.doneAt = t.done ? todayStr() : null; save(); }
+  if (tg) { const t = state.tasks.find((x) => x.id === tg.dataset.toggle); t.done = !t.done; t.doneAt = t.done ? todayStr() : null; save();
+    if (t.done) toast("Görev bitti", { yazi: "Geri al", fn: () => { t.done = false; t.doneAt = null; save(); } }); }
   const dt = e.target.closest("[data-del-task]");
-  if (dt) { state.tasks = state.tasks.filter((x) => x.id !== dt.dataset.delTask); save(); }
+  if (dt) sil("tasks", dt.dataset.delTask, "Görev");
+  const od = e.target.closest("[data-odakla]");
+  if (od) goreveOdaklan(od.dataset.odakla);
   const dc = e.target.closest("[data-del-course]");
   if (dc && confirm("Ders silinsin mi? Programdaki saatleri ve devamsızlık kayıtları da silinir.")) {
     const id = dc.dataset.delCourse, c = courseOf(id);
@@ -1708,6 +1871,7 @@ const DAILY_GOAL = 120; // dk
 function garajButon(d) {
   const b = $("fgar"); b.classList.toggle("hazir", d.hazir);
   $("fgar-n").textContent = d.hazir ? "!" : d.sayi || "";
+  document.querySelectorAll(".tk-oto").forEach(window.Garaj.resimKoy);
   b.setAttribute("aria-label", d.hazir ? "Araban hazır: garaja gönder" : `Garaj · ${d.sayi} araba`);
 }
 $("fgar").addEventListener("click", () => {
@@ -1717,7 +1881,7 @@ $("fgar").addEventListener("click", () => {
 });
 function garajKur() {
   if (!window.Garaj || garajKur.ok) return; garajKur.ok = true;
-  window.Garaj.kur($("araba-area"), { persist: () => { persist(); kodPuanCiz(); }, toast, today: todayStr, get state() { return state; }, onDurum: garajButon, kap: () => $("garaj-modal").parentElement });
+  window.Garaj.kur($("araba-area"), { persist: () => { persist(); kodPuanCiz(); }, toast, today: todayStr, get state() { return state; }, get plan() { return planim(); }, onDurum: garajButon, kap: () => $("garaj-modal").parentElement });
   drawTimer(); window.Garaj.rafCiz(); kodPuanCiz();
 }
 function renderRing(m) {
@@ -1736,15 +1900,14 @@ function fmtDur(m) {
 const slotsOf = (d) => state.slots.filter((s) => s.day === d).sort((a, b) => toMin(a.start) - toMin(b.start));
 const ICON_ABS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 4 4m0-4-4 4"/></svg>`;
 
-/* --- Alt sekmeler --- */
+/* --- Dersler sekmeleri --- */
 const subBtns = [...document.querySelectorAll("#course-tabs button")];
 let curSub = 0;
 function goSub(i) {
   if (i === curSub) return;
   const dir = i > curSub ? "from-right" : "from-left";
   curSub = i;
-  subBtns.forEach((b, j) => b.classList.toggle("on", j === i));
-  $("seg-pill").style.transform = `translateX(${i * 100}%)`;
+  subBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
   document.querySelectorAll("#p-courses .sub").forEach((el) => {
     const on = el.id === "s-" + subBtns[i].dataset.s;
     el.classList.remove("from-right", "from-left");
@@ -1755,19 +1918,15 @@ function goSub(i) {
   $("top-sheet").classList.toggle("ex", i === 3);
   if (i === 0) { renderToday(); fetchWeather(); }
 }
-scrubBar($("course-tabs"), subBtns,
-  (i) => subBtns.forEach((x, j) => x.classList.toggle("on", j === i)),
-  (i) => { if (i >= 0) goSub(i); subBtns.forEach((x, j) => x.classList.toggle("on", j === curSub)); });
 $("course-tabs").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (b) goSub(subBtns.indexOf(b));
 });
 
-/* --- Bugün: önceki / şu an / sonraki ders --- */
+/* --- Bugün: şu an ve sonraki ders --- */
 function lessonCard(s, kind, aheadDays = 0) {
   const c = courseOf(s.courseId) || { name: "?", color: "#888" };
   const t = nowMin(), st = toMin(s.start), en = toMin(s.end);
   let tag, info, extra = "";
-  if (kind === "prev") { tag = "Önceki ders"; info = `${s.start}–${s.end} · ${fmtDur(t - en)} önce bitti`; }
   if (kind === "now") {
     tag = "Şu an";
     info = `${s.start}–${s.end} · Bitmesine <b>${fmtDur(en - t)}</b>`;
@@ -1779,7 +1938,7 @@ function lessonCard(s, kind, aheadDays = 0) {
   }
   const absOn = state.absences.some((a) => a.slotId === s.id && a.date === todayStr());
   const absBtn = aheadDays ? "" : `<button class="abs-btn ${absOn ? "on" : ""}" data-abs="${s.id}" aria-label="Devamsızlık" title="${absOn ? "Devamsızlığı geri al" : "Devamsız olarak işaretle"}">${ICON_ABS}</button>`;
-  return `<div class="card lesson ${kind} ${kind === "prev" ? "dim" : ""}">
+  return `<div class="card lesson ${kind}">
     <div class="grow" style="flex:1;min-width:0">
       <div class="tag">${tag}</div>
       <div class="name"><span class="cdot" style="background:${c.color}"></span>${esc(c.name)}</div>
@@ -1794,11 +1953,9 @@ function renderToday() {
   if (!state.slots.length) { box.innerHTML = `<div class="card empty">Programın boş. <b>Program</b> sekmesinden ders ekle.</div>`; return; }
   const d = dayIdx(), t = nowMin(), list = slotsOf(d);
   const cur = list.find((s) => toMin(s.start) <= t && t < toMin(s.end));
-  const prev = [...list].reverse().find((s) => toMin(s.end) <= t);
   let next = list.find((s) => toMin(s.start) > t), ahead = 0;
   if (!next) for (let k = 1; k <= 7; k++) { const l = slotsOf((d + k) % 7); if (l.length) { next = l[0]; ahead = k; break; } }
-  let html = prev ? lessonCard(prev, "prev") : "";
-  html += cur ? lessonCard(cur, "now") : `<div class="card lesson now"><div style="flex:1">
+  let html = cur ? lessonCard(cur, "now") : `<div class="card lesson now"><div style="flex:1">
       <div class="tag">Şu an</div><div class="name">Ders yok</div>
       <div class="info">${next && !ahead ? `Sonraki derse <b>${fmtDur(toMin(next.start) - t)}</b>` : "Bugün başka ders yok"}</div>
     </div></div>`;
@@ -1920,6 +2077,7 @@ function locHeader() {
     </form>
     ${wxResults.length ? `<div class="loc-results">${wxResults.map((g, i) => `<button data-geo="${i}"><b>${esc(g.name)}</b><small>${esc(placeLine(g))}</small></button>`).join("")}</div>` : ""}` : ""}`;
 }
+let wxAcik = false;   // ayrıntı (yağmur saatleri, 7 gün, şehir) açık mı
 function renderWeather() {
   const box = $("weather"), c = state.city;
   const focused = document.activeElement && document.activeElement.id === "city-input";
@@ -1959,16 +2117,10 @@ function renderWeather() {
         slots2.push({ h, p: Math.max(0, ...pair.map((x) => x.p)) });
       }
       const slotCls = (x) => (di ? "" : hr >= x.h && hr < x.h + 2 ? "now" : hr >= x.h + 2 ? "past" : "");
-      const [ico, desc] = wmo(d.current.weather_code);
-      box.innerHTML = `<div class="card">
+      const [, desc] = wmo(d.current.weather_code);
+      const oneri = !r[0] ? "" : (di ? ", yarın " : ", ") + (r[2] === "Şemsiyeni al" ? "şemsiyeni al" : "şemsiye iyi olur");
+      box.innerHTML = `<button class="wx-oz" type="button" data-wx-ac aria-expanded="${wxAcik}"><b>${Math.round(d.current.temperature_2m)}°</b><span>${desc}${oneri}</span><small>${esc(c.name)}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>` + (!wxAcik ? "" : `<div class="card">
         ${locHeader()}
-        <div class="wx-top">
-          <div class="wx-icon">${ico}</div>
-          <div style="flex:1">
-            <div class="wx-temp">${Math.round(d.current.temperature_2m)}°</div>
-            <div class="info" style="font-size:13px;color:var(--muted)">${desc}</div>
-          </div>
-        </div>
         <div class="rain ${r[0]}">
           <div class="rain-head">
             <div class="umb">${wxSvg(r[1], "currentColor")}</div>
@@ -1986,7 +2138,7 @@ function renderWeather() {
           <b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}°</small>
           <span class="rp">%${d.daily.precipitation_probability_max[i] ?? 0}</span>
         </div>`).join("")}</div>
-      </div>`;
+      </div>`);
     }
   }
   if (focused && $("city-input")) { $("city-input").value = typed; $("city-input").focus(); }
@@ -1997,6 +2149,7 @@ document.addEventListener("submit", (e) => {
   const v = $("city-input").value.trim(); if (v) searchCity(v);
 });
 document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-wx-ac]")) { wxAcik = !wxAcik; return renderWeather(); }
   if (e.target.closest("[data-wx-retry]")) fetchWeather(true);
   if (e.target.closest("[data-wx-locate]")) useMyLocation();
   if (e.target.closest("[data-wx-search]")) {
@@ -2138,13 +2291,13 @@ function renderProgram() {
     return `<div class="card item exam-card">
       <div class="exam-days slot-days"><b>${s.start}</b><span>${s.end}</span></div>
       <div class="grow"><div class="title"><span class="dot" style="background:${c.color};width:7px;height:7px;display:inline-block;margin-right:6px"></span>${esc(c.name)}</div><div class="meta">${s.room ? `<span class="pill-tag">${esc(s.room)}</span>` : DAYS[s.day]}</div></div>
-      <button class="icon-btn" data-del-slot="${s.id}" aria-label="Sil">✕</button>
+      <button class="sil" data-del-slot="${s.id}" aria-label="Sil">Sil</button>
     </div>`;
   }).join("") : `<div class="card empty">${DAYS[selDay]} günü ders yok</div>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-del-slot]"); if (!b) return;
-  state.slots = state.slots.filter((s) => s.id !== b.dataset.delSlot); save();
+  sil("slots", b.dataset.delSlot, "Ders saati");
 });
 
 /* --- Devamsızlık --- */
@@ -2203,12 +2356,13 @@ function openModal(id) {
   }
   if (id === "countdown-modal") { $("cd-name").value = (state.exam || {}).name || ""; $("cd-date").value = (state.exam || {}).date || ""; }
   if (id === "task-modal") {
-    $("task-title").value = ""; setWhen(false);
+    $("task-title").value = ""; setWhen(false); gorevDers = ""; gorevDersCiz();
     setTimeout(() => $("task-title").focus(), 250);
   }
   if (id === "period-modal") {
     $("period-name").value = ""; $("period-start").value = ""; $("period-end").value = ""; renderPeriodPick();
   }
+  if (id === "abone-modal") { planSec = state.abone ? planAdi() : "turbo"; gosQ = 0; aboneCiz(); gosterge(260); }
   m.classList.add("open"); m.setAttribute("aria-hidden", "false");
 }
 function closeModals() { document.querySelectorAll(".modal.open").forEach((m) => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }); }
@@ -2262,7 +2416,7 @@ function renderExams() {
         <div class="title">${esc(p.name)}</div>
         <div class="meta">${on ? `<span class="pill-tag">Devam ediyor</span>` : ""}${fmtDate(p.start, { day: "numeric", month: "short", weekday: "short" })} – ${fmtDate(p.end, { day: "numeric", month: "short", weekday: "short" })}</div>
       </div>
-      <button class="icon-btn" data-del-period="${p.id}" aria-label="Sil">✕</button>
+      <button class="sil" data-del-period="${p.id}" aria-label="Sil">Sil</button>
     </div>`;
   }).join("") : `<div class="card empty">Henüz sınav dönemi yok</div>`;
 
@@ -2276,15 +2430,15 @@ function renderExams() {
         <div class="title">${c ? `<span class="dot" style="background:${c.color};margin-right:6px"></span>` : ""}${esc(name)}</div>
         <div class="meta"><span class="pill-tag">${esc(x.type)}</span>${fmtDate(x.date, { day: "numeric", month: "short", weekday: "short" })}${x.time ? " · " + x.time : ""}</div>
       </div>
-      <button class="icon-btn" data-del-exam="${x.id}" aria-label="Sil">✕</button>
+      <button class="sil" data-del-exam="${x.id}" aria-label="Sil">Sil</button>
     </div>`;
   };
   $("exam-list").innerHTML = up.length ? up.map(card).join("") : `<div class="card empty">Yaklaşan sınav yok</div>`;
 }
 document.addEventListener("click", (e) => {
   const p = e.target.closest("[data-del-period]"), x = e.target.closest("[data-del-exam]");
-  if (p) { state.periods = state.periods.filter((v) => v.id !== p.dataset.delPeriod); save(); }
-  if (x) { state.exams = state.exams.filter((v) => v.id !== x.dataset.delExam); save(); }
+  if (p) sil("periods", p.dataset.delPeriod, "Dönem");
+  if (x) sil("exams", x.dataset.delExam, "Sınav");
 });
 
 function renderLessons() { renderToday(); renderProgram(); renderAbsences(); renderExams(); renderWeather(); }
@@ -2300,7 +2454,16 @@ $("task-filter").addEventListener("click", (e) => {
   $("tf-pill").style.transform = `translateX(${btns.indexOf(b) * 100}%)`;
   render();
 });
-/* Görev ekle penceresi: ad + isteğe bağlı tarih/saat */
+/* Görev ekle penceresi: ad + isteğe bağlı ders ve tarih/saat */
+let gorevDers = "";
+function gorevDersCiz() {
+  $("task-courses").innerHTML = state.courses.map((c) => `<button type="button" data-td="${c.id}" class="${c.id === gorevDers ? "on" : ""}">${esc(c.name)}</button>`).join("");
+}
+$("task-courses").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-td]"); if (!b) return;
+  gorevDers = gorevDers === b.dataset.td ? "" : b.dataset.td;
+  document.querySelectorAll("#task-courses button").forEach((x) => x.classList.toggle("on", x.dataset.td === gorevDers));
+});
 function setWhen(on) {
   $("task-when").classList.toggle("show", on);
   $("task-when-btn").classList.toggle("on", on);
@@ -2316,14 +2479,98 @@ $("task-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = $("task-title").value.trim(); if (!v) return $("task-title").focus();
   const due = $("task-date").value, time = due ? $("task-time").value : "";
-  state.tasks.unshift({ id: uid(), title: v, courseId: "", due, time, done: false });
+  state.tasks.unshift({ id: uid(), title: v, courseId: gorevDers, due, time, done: false });
   closeModals(); save();
 });
 
 /* ---------- Odak: Pomodoro / Sayaç / Kronometre ---------- */
 const BREAK = (w) => (w >= 45 ? 10 : 5);
 let fmode = "pomo", phase = "work", len = { pomo: 25, timer: 30 };
-let elapsed = 0, runAt = null, timerId = null, focusCourse = "";
+let elapsed = 0, runAt = null, timerId = null, focusCourse = "", focusTask = "";
+const odakGorevi = () => state.tasks.find((t) => t.id === focusTask && !t.done);
+const odakAdi = () => { const g = odakGorevi(), c = courseOf(focusCourse); return g ? g.title : c ? c.name : "Genel çalışma"; };
+
+/* Sayaç her değişiklikte saklanır: telefon uygulamayı kapatsa da açılınca kaldığı yerden sürer */
+const SAYAC_KEY = "todo-timer-v1";
+function sayacYaz() {
+  try { localStorage.setItem(SAYAC_KEY, JSON.stringify({ fmode, phase, len, elapsed, runAt, focusCourse, focusTask, son: Date.now() })); } catch (e) {}
+}
+function sayacYukle() {
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem(SAYAC_KEY)); } catch (e) {}
+  if (!k || !["pomo", "timer", "watch"].includes(k.fmode)) return;
+  const sure = (v, d) => (v >= 5 && v <= 180 ? +v : d);
+  fmode = k.fmode; phase = k.phase === "break" && fmode === "pomo" ? "break" : "work";
+  len = { pomo: sure(k.len && k.len.pomo, 25), timer: sure(k.len && k.len.timer, 30) };
+  elapsed = k.elapsed > 0 ? +k.elapsed : 0; focusCourse = k.focusCourse || ""; focusTask = k.focusTask || "";
+  document.querySelectorAll("#focus-mode button").forEach((x) => x.classList.toggle("on", x.dataset.m === fmode));
+  if (k.runAt && k.runAt <= Date.now()) {
+    if (fmode === "watch" && Date.now() - (k.son || k.runAt) > 4 * 3600000) {   // kronometre açık unutulmuş
+      elapsed += Math.max(0, ((k.son || k.runAt) - k.runAt) / 1000);
+      sayacYaz(); toast("Kronometre açık kalmıştı, duraklattım");
+    } else startTimer(k.runAt);   // süre bu arada dolduysa ilk tikte biter
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (timerId) sayacYaz(); } else { ekranAcik(); puanUcur(); } });
+addEventListener("pagehide", () => { if (timerId) sayacYaz(); });
+
+/* Odak sürerken ekran kapanmasın (destekleyen telefonlarda) */
+let ekranKilidi = null;
+async function ekranAcik() {
+  try {
+    if (timerId && !document.hidden) { if (!ekranKilidi || ekranKilidi.released) ekranKilidi = await navigator.wakeLock.request("screen"); if (timerId) return; }
+    if (ekranKilidi) { const k = ekranKilidi; ekranKilidi = null; await k.release(); }
+  } catch (e) {}
+}
+
+/* Bitiş zili: üç notalı kısa çan. iPhone sese ancak dokunuşla izin verdiği için başlatırken hazırlanır */
+let sesCtx = null;
+function sesHazirla() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "transient";   // çalan müziği kesmesin
+    sesCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    sesCtx.resume();
+    const b = sesCtx.createBufferSource(); b.buffer = sesCtx.createBuffer(1, 1, 22050); b.connect(sesCtx.destination); b.start();
+  } catch (e) {}
+}
+async function zilCal() {
+  if (state.zil === false) return;
+  try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+  try {
+    if (!sesCtx) sesHazirla();
+    await sesCtx.resume();
+    const t0 = sesCtx.currentTime + .05;
+    [659.25, 830.61, 987.77].forEach((f, i) => [[1, .32], [2.76, .07]].forEach(([kat, guc]) => {
+      const o = sesCtx.createOscillator(), g = sesCtx.createGain(), t = t0 + i * .22;
+      o.frequency.value = f * kat; o.connect(g); g.connect(sesCtx.destination);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(guc, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + (kat === 1 ? 1.8 : .7));
+      o.start(t); o.stop(t + 1.9);
+    }));
+  } catch (e) {}
+}
+function zilCiz() {
+  const a = state.zil !== false;
+  $("zil-btn").classList.toggle("on", a); $("zil-btn").setAttribute("aria-pressed", a);
+}
+$("zil-btn").addEventListener("click", () => {
+  state.zil = state.zil === false; persist(); zilCiz();
+  if (state.zil) { sesHazirla(); zilCal(); }
+  toast(state.zil ? "Bitiş zili açık" : "Bitiş zili kapalı");
+});
+
+/* Görevdeki ▶: o görev ve dersi için odağı başlat */
+function goreveOdaklan(id) {
+  const t = state.tasks.find((x) => x.id === id); if (!t) return;
+  const odak = navBtns.findIndex((b) => b.dataset.p === "focus");
+  if (el() > 0 && counts()) {
+    goTab(odak);
+    if (focusTask !== id) toast("Önce süren odağı bitir"); else if (!timerId) startTimer();
+    return;
+  }
+  if (timerId) stopTimer();
+  elapsed = 0; phase = "work"; focusTask = id; focusCourse = courseOf(t.courseId) ? t.courseId : "";
+  goTab(odak); startTimer();
+}
 const total = () => fmode === "pomo" ? (phase === "work" ? len.pomo : BREAK(len.pomo)) * 60 : fmode === "timer" ? len.timer * 60 : 0;
 const el = () => Math.floor(elapsed + (runAt ? (Date.now() - runAt) / 1000 : 0));
 const counts = () => fmode !== "pomo" || phase === "work";   // bu süre çalışma sayılır mı
@@ -2331,56 +2578,77 @@ $("focus-mode").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || el() > 0) return;
   fmode = b.dataset.m; phase = "work";
   document.querySelectorAll("#focus-mode button").forEach((x) => x.classList.toggle("on", x === b));
-  drawTimer();
+  drawTimer(); sayacYaz();
 });
 document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-fadj]");
   if (a && el() === 0 && fmode !== "watch" && phase === "work") {
-    len[fmode] = Math.max(5, Math.min(180, len[fmode] + +a.dataset.fadj)); drawTimer();
+    len[fmode] = Math.max(5, Math.min(180, len[fmode] + +a.dataset.fadj)); drawTimer(); sayacYaz();
   }
 });
 $("t-toggle").addEventListener("click", () => (timerId ? stopTimer() : startTimer()));
-$("t-reset").addEventListener("click", () => { stopTimer(); elapsed = 0; drawTimer(); });
+$("t-reset").addEventListener("click", () => { stopTimer(); elapsed = 0; drawTimer(); sayacYaz(); });
 $("t-finish").addEventListener("click", () => {
   const mins = Math.floor(el() / 60);
-  stopTimer();
-  if (counts() && mins >= 1) { logSession(mins); toast(`${mins} dk kaydedildi`); }
-  elapsed = 0; drawTimer();
+  stopTimer(); elapsed = 0;   // önce sıfırla: kaydedilen süre bir de süren süre gibi sayılmasın
+  if (counts() && mins >= 1) { logSession(mins); oturumBildir(`${mins} dk kaydedildi`); }
+  drawTimer(); sayacYaz();
 });
 $("fcourse-btn").addEventListener("click", (e) => { e.stopPropagation(); $("fcourse-btn").parentElement.classList.toggle("open"); });
 $("focus-course").addEventListener("click", (e) => {
   const b = e.target.closest("[data-fc]"); if (!b) return;
-  focusCourse = b.dataset.fc; $("fcourse-btn").parentElement.classList.remove("open"); drawTimer();
+  focusCourse = b.dataset.fc; focusTask = ""; sayacYaz(); $("fcourse-btn").parentElement.classList.remove("open"); drawTimer();
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".fcwrap")) document.querySelectorAll(".fcwrap.open").forEach((w) => w.classList.remove("open")); });
-function startTimer() {
-  runAt = Date.now();
+function startTimer(basladi) {
+  clearInterval(timerId);
+  if (!basladi) sesHazirla();
+  runAt = basladi || Date.now();
+  let yaz = Date.now();
   timerId = setInterval(() => {
+    if (total() && el() >= total()) return finishTimer();
     drawTimer();
-    if (total() && el() >= total()) finishTimer();
+    if (Date.now() - yaz > 30000) { yaz = Date.now(); sayacYaz(); }
   }, 250);
-  drawTimer();
+  drawTimer(); sayacYaz(); ekranAcik();
 }
 function stopTimer() {
   if (runAt) { elapsed += (Date.now() - runAt) / 1000; runAt = null; }
-  clearInterval(timerId); timerId = null; drawTimer();
+  clearInterval(timerId); timerId = null; drawTimer(); sayacYaz(); ekranAcik();
 }
-function logSession(minutes) {
-  state.sessions.push({ id: uid(), date: todayStr(), minutes, courseId: focusCourse, at: Date.now(), kind: fmode });
+function logSession(minutes, at = Date.now()) {
+  const g = odakGorevi();
+  state.sessions.push({ id: uid(), date: gunStr(at), minutes, courseId: focusCourse, at, kind: fmode, ...(g ? { gorev: g.title } : {}), ...(state.abone ? { kat: planim().kat } : {}) });
+  puanGelen += minutes * (state.abone ? planim().kat : 1);
   save();
 }
-function toast(msg) {
-  const t = $("ftoast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+/* Bildirim. eylem: { yazi, fn } verilirse yanında düğme çıkar */
+function toast(msg, eylem) {
+  if ($("splash")) return setTimeout(() => toast(msg, eylem), 400);   // açılış ekranı kapatmasın
+  const t = $("ftoast"); t.textContent = msg; t.classList.add("show"); t.classList.toggle("eylem", !!eylem);
+  if (eylem) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = eylem.yazi;
+    b.addEventListener("click", () => { t.classList.remove("show"); eylem.fn(); });
+    t.append(b);
+  }
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), eylem ? 5500 : 2600);
+}
+/* Oturum bitince: başka sayfadaysa arabaya gelen parçaları haber ver */
+function oturumBildir(msg) {
+  const y = currentTab !== 0 && window.Garaj && garajKur.ok ? window.Garaj.yeniParca() : 0;
+  toast(y ? `${msg} · ${y} yeni parça` : msg, y ? { yazi: "Gör", fn: () => goTab(0) } : null);
 }
 function finishTimer() {
-  stopTimer();
-  try { new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=").play(); } catch (e) {}
-  if (fmode === "pomo") {
-    if (phase === "work") { logSession(len.pomo); toast("Harika! Şimdi mola zamanı"); phase = "break"; }
-    else { toast("Mola bitti, hadi devam"); phase = "work"; }
-  } else { logSession(len.timer); toast("Süre doldu, tebrikler!"); }
-  elapsed = 0; drawTimer();
+  // Uygulama kapalıyken dolduysa oturum gerçekten bittiği saate yazılır
+  const now = Date.now(), bitis = runAt ? Math.min(now, runAt + (total() - elapsed) * 1000) : now, gec = now - bitis > 60000;
+  stopTimer(); elapsed = 0;
+  const is = counts(), dk = fmode === "pomo" ? len.pomo : len.timer;
+  if (is) logSession(dk, bitis);
+  if (fmode === "pomo") phase = is ? "break" : "work";
+  if (!gec) zilCal();
+  if (!is) toast("Mola bitti, hadi devam");
+  else oturumBildir(gec ? `${dk} dk kaydedildi` : fmode === "pomo" ? "Harika, mola zamanı" : "Süre doldu, tebrikler");
+  drawTimer(); sayacYaz();
 }
 const clock = (sec) => {
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60, p = (n) => String(n).padStart(2, "0");
@@ -2392,8 +2660,7 @@ function drawTimer() {
   $("timer").textContent = clock(shown);
   $("timer").style.fontSize = shown >= 3600 ? "46px" : "";
   $("timer-label").textContent = fmode === "pomo" ? (phase === "work" ? "Odak" : "Mola") : fmode === "timer" ? "Sayaç" : "Kronometre";
-  const c = courseOf(focusCourse);
-  $("timer-course").textContent = counts() ? (c ? c.name : "Genel çalışma") : "Biraz dinlen";
+  $("timer-course").textContent = counts() ? odakAdi() : "Biraz dinlen";
   const frac = fmode === "watch" ? (e % 3600) / 3600 : T ? e / T : 0;   // kronometrede ekran saatte bir dolar
   const fill = $("ffill");
   $("ring-bar").style.height = `${frac * 100}%`;
@@ -2403,6 +2670,7 @@ function drawTimer() {
   fill.classList.toggle("empty", frac === 0);
   $("t-toggle").classList.toggle("run", running);
   $("t-toggle").setAttribute("aria-label", running ? "Duraklat" : "Başlat");
+  document.querySelector(".fctrl").classList.toggle("bas", started);
   $("t-reset").disabled = !started;
   $("t-finish").disabled = !(counts() && e >= 60);
   $("focus-mode").classList.toggle("lock", started);
@@ -2425,7 +2693,7 @@ function drawTimer() {
   g.classList.toggle("live", started); g.classList.toggle("run", running); g.classList.toggle("rest", !counts());
   if (started) {
     $("fgo-label").textContent = (fmode === "pomo" ? (phase === "work" ? "Odak" : "Mola") : fmode === "timer" ? "Sayaç" : "Kronometre") + (running ? "" : " · duraklatıldı");
-    $("fgo-course").textContent = counts() ? (c ? c.name : "Genel çalışma") : "Biraz dinlen";
+    $("fgo-course").textContent = counts() ? odakAdi() : "Biraz dinlen";
     $("fgo-time").textContent = clock(shown);
     $("fgo-sub").textContent = fmode === "watch" ? "geçti" : `kaldı · ${Math.round(T / 60)} dk`;
     $("fgo-bar").style.width = `${Math.min(100, frac * 100)}%`;
@@ -2438,11 +2706,10 @@ function renderSessions() {
   const byDay = {};
   state.sessions.forEach((x) => { byDay[x.date] = (byDay[x.date] || 0) + x.minutes; });
   const ses = state.sessions.filter((x) => x.date === today).sort((a, b) => b.at - a.at);
-  $("fs-today").textContent = byDay[today] || 0;
-  $("fs-count").textContent = ses.length;
+  $("fs-today").textContent = fmtDur(byDay[today] || 0);
   // Bu hafta (Pazartesiden bugüne)
   let wk = 0; for (let i = 0; i <= dayIdx(); i++) wk += byDay[ds(i)] || 0;
-  $("fs-week").textContent = wk;
+  $("fs-week").textContent = fmtDur(wk);
   // Seri: bugün (ya da dün) dahil art arda çalışılan gün sayısı
   let st = 0, k = byDay[today] ? 0 : 1;
   while (byDay[ds(k)]) { st++; k++; }
@@ -2459,14 +2726,14 @@ function renderSessions() {
     const c = courseOf(x.courseId), f = (t) => new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
     return `<div class="ses">
       <div class="st">${x.minutes}</div>
-      <div class="grow"><div class="title">${c ? esc(c.name) : "Genel çalışma"}</div><div class="meta">${f(x.at - x.minutes * 60000)} – ${f(x.at)} · ${{ pomo: "Pomodoro", timer: "Sayaç", watch: "Kronometre" }[x.kind] || "Pomodoro"}</div></div>
-      <button class="icon-btn" data-del-ses="${x.id}" aria-label="Oturumu sil">✕</button>
+      <div class="grow"><div class="title">${x.gorev ? esc(x.gorev) : c ? esc(c.name) : "Genel çalışma"}</div><div class="meta">${f(x.at - x.minutes * 60000)} – ${f(x.at)} · ${{ pomo: "Pomodoro", timer: "Sayaç", watch: "Kronometre" }[x.kind] || "Pomodoro"}</div></div>
+      <button class="sil" data-del-ses="${x.id}" aria-label="Oturumu sil">Sil</button>
     </div>`;
   }).join("") : `<div class="empty" style="padding:18px">Bugün henüz oturum yok. Sayacı başlat!</div>`;
 }
 document.addEventListener("click", (e) => {
   const d = e.target.closest("[data-del-ses]");
-  if (d) { state.sessions = state.sessions.filter((x) => x.id !== d.dataset.delSes); save(); }
+  if (d) sil("sessions", d.dataset.delSes, "Oturum");
 });
 
 /* ---------- Tema ---------- */
@@ -2555,14 +2822,38 @@ function applyTheme() {
   const soft = ["fox", "pofi", "ailuro"].includes(t);   // soft temalar açık temanın kurallarını kullanır, renkleri data-skin'den gelir
   document.documentElement.dataset.theme = soft ? "light" : t;
   if (soft) document.documentElement.dataset.skin = t; else delete document.documentElement.dataset.skin;
-  document.querySelector('meta[name="theme-color"]').content = { light: "#F7F6F3", black: "#000000", snow: "#03051A", dark: "#03051A", fox: "#FCF4EC", pofi: "#F7F7F8", ailuro: "#FCF2F5" }[t];
-  document.querySelectorAll("#theme-seg button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelector('meta[name="theme-color"]').content = { light: "#F7F6F3", black: "#000000", snow: "#03051A", dark: "#03051A", fox: "#FFF4E7", pofi: "#FFFFFF", ailuro: "#FFF5F8" }[t];
+  document.querySelectorAll("#theme-seg button").forEach((b) => { const on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (on) $("tk-ad").textContent = b.dataset.ad; });
+  temaOrtala(true);
   setSnow(t === "snow");
+}
+/* Seçili tema kartını ortaya getirir */
+function temaOrtala(yumusak) {
+  const k = $("theme-seg"), b = k.querySelector(".on"); if (!b || !k.clientWidth) return;
+  const x = b.offsetLeft - (k.clientWidth - b.offsetWidth) / 2;
+  if (Math.abs(x - k.scrollLeft) > 2) k.scrollTo({ left: x, behavior: yumusak && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
 }
 $("theme-seg").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  state.theme = b.dataset.t; persist(); applyTheme();
+  temaEl = false; state.theme = b.dataset.t; persist(); applyTheme();
 });
+/* Parmakla kaydırınca duran kart uygulanır */
+let temaEl = false, temaT = 0;
+["touchstart", "wheel"].forEach((o) => $("theme-seg").addEventListener(o, () => (temaEl = true), { passive: true }));
+["touchend", "touchcancel"].forEach((o) => $("theme-seg").addEventListener(o, () => temaDur(), { passive: true }));
+$("theme-seg").addEventListener("scroll", () => temaDur(), { passive: true });
+$("theme-seg").addEventListener("touchmove", () => clearTimeout(temaT), { passive: true });
+function temaDur() {
+  if (!temaEl) return;
+  clearTimeout(temaT);
+  temaT = setTimeout(() => {
+    const k = $("theme-seg"), o = k.scrollLeft + k.clientWidth / 2, uz = (b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - o);
+    const b = [...k.children].reduce((a, c) => (uz(c) < uz(a) ? c : a));
+    temaEl = false;
+    if (b.dataset.t !== state.theme) { state.theme = b.dataset.t; persist(); applyTheme(); }
+  }, 160);
+}
+new ResizeObserver(() => temaOrtala(false)).observe($("theme-seg"));   // sayfa açılınca seçili tema ortada dursun
 applyTheme();
 
 /* ---------- Üst satır düğmeleri ---------- */
@@ -2586,23 +2877,73 @@ $("photo-input").addEventListener("change", (e) => {
   };
   img.src = URL.createObjectURL(f); e.target.value = "";
 });
-$("photo-remove").addEventListener("click", () => { state.photo = null; save(); });
+$("photo-remove").addEventListener("click", () => { state.photo = null; $("foto-menu").hidden = true; save(); });
+/* Fotoğraf yoksa seçici doğrudan açılır, varsa önce değiştir / kaldır sorulur */
+document.addEventListener("click", (e) => {
+  const m = $("foto-menu"), av = e.target.closest(".hs-ben .avatar");
+  if (av && state.photo && e.target !== $("photo-input")) { e.preventDefault(); m.hidden = !m.hidden; }
+  else if (!m.hidden && e.target !== $("photo-input")) m.hidden = true;
+});
 
 /* ---------- Hesap ---------- */
 $("name-input").addEventListener("input", (e) => { state.name = e.target.value; persist(); renderHeader(); });
 $("reset-all").addEventListener("click", () => {
   if (confirm("Tüm dersler, program, devamsızlıklar, sınavlar, görevler ve oturumlar silinecek. Bu geri alınamaz. Emin misin?")) {
-    state = { name: "", courses: [], tasks: [], sessions: [], theme: state.theme }; ensure(); save(); applyTheme();
+    state = { name: "", courses: [], tasks: [], sessions: [], theme: state.theme, abone: state.abone }; ensure(); clearInterval(timerId); timerId = runAt = null; elapsed = 0; focusTask = focusCourse = ""; phase = "work"; sayacYaz(); ekranAcik(); save(); applyTheme();
     toast("Tüm veriler silindi");
   }
 });
 $("demo-btn").addEventListener("click", () => {
   if (confirm("Mevcut verilerin yerine örnek veriler yüklenecek. Önce yedek almak isteyebilirsin. Devam edilsin mi?")) {
-    const keep = { photo: state.photo };
+    const keep = { photo: state.photo, abone: state.abone };
     seedDemo(); Object.assign(state, keep); ensure(); save(); fetchWeather(true);
     toast("Örnek veriler yüklendi");
   }
 });
+/* Abonelik: ödeme gelene kadar yalnızca görünüm. state.abone = { bas, plan }; açıkken yapılan her çalışma planın katıyla puan yazar (logSession) */
+const PLANLAR = {
+  turbo: { ad: "Turbo", kat: 3, fiyat: "49,90 TL", ek: "Turbo'ya" },
+  nitro: { ad: "Nitro", kat: 10, fiyat: "199,90 TL", ek: "Nitro'ya" },
+};
+const planAdi = () => (state.abone && PLANLAR[state.abone.plan] ? state.abone.plan : "turbo"), planim = () => PLANLAR[planAdi()];
+let planSec = "turbo";
+function aboneCiz() {
+  const a = !!state.abone, m = planim(), s = PLANLAR[planSec], bu = a && planSec === planAdi();
+  $("abone-btn").classList.toggle("acik", a); $("abone-satir").textContent = a ? `CAVE ${m.ad}` : "Daha hızlı puan"; $("abone-durum").textContent = a ? "Açık" : "Planlar";
+  $("abone-alt").textContent = a ? `${m.kat} kat hızlı puan` : Object.values(PLANLAR).map((p) => `${p.ad} ${p.kat} kat`).join(", ");
+  $("abone-ad").textContent = bu ? `${s.ad} açık` : `CAVE ${s.ad}`;
+  $("abone-yazi").textContent = bu ? `Her odak dakikası ${s.kat} puan yazıyor.` : a ? `Puanın ${m.kat} kat yerine ${s.kat} kat hızlı dolar. Kazandıkların hep sende kalır.` : `Abonelik boyunca puanın ${s.kat} kat hızlı dolar. Kazandıkların hep sende kalır.`;
+  $("abone-plan").innerHTML = Object.entries(PLANLAR).map(([k, p]) => `<button type="button" role="radio" data-plan="${k}" aria-checked="${k === planSec}"><b>${p.ad}</b><small>${p.kat} kat puan</small><em>${a && k === planAdi() ? "Açık" : `${p.fiyat} <i>/ ay</i>`}</em></button>`).join("");
+  document.querySelectorAll(".abn-gos .uc").forEach((t) => t.classList.toggle("t", t.dataset.p === planSec));
+  $("abone-sol").textContent = bu ? "Bitir" : "Vazgeç"; $("abone-sag").textContent = bu ? "Tamam" : a ? `${s.ek} geç` : "Abone ol";
+  document.querySelectorAll(".ust-abone").forEach((b) => { b.classList.toggle("acik", a); b.lastElementChild.textContent = a ? m.ad : "Abone ol"; b.setAttribute("aria-label", a ? `CAVE ${m.ad} açık` : "Abonelik planları"); });
+  aboneSigdir();
+}
+$("abone-plan").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-plan]"); if (!b || b.dataset.plan === planSec) return;
+  planSec = b.dataset.plan; aboneCiz(); gosterge(0); $("abone-plan").querySelector(`[data-plan="${planSec}"]`).focus({ preventScroll: true });
+});
+/* Üst barda yer daralınca önce simge gider, yine sığmazsa yalnız simge kalır; sayaç ve tarih kesilmesin */
+let sigRaf = 0;
+function aboneSigdir() {
+  cancelAnimationFrame(sigRaf); sigRaf = requestAnimationFrame(() => {
+    const sr = [...document.querySelectorAll(".top-row")].find((r) => r.offsetParent && r.querySelector(".ust-abone")); if (!sr) return;
+    const k = document.documentElement.classList, kesik = () => [...sr.querySelectorAll(".ust-sinav > *")].some((e) => e.scrollWidth > e.clientWidth + 1);
+    k.remove("abone-dar", "abone-orta"); if (kesik()) { k.add("abone-orta"); if (kesik()) k.replace("abone-orta", "abone-dar"); }
+  });
+}
+addEventListener("resize", aboneSigdir); if (document.fonts) { document.fonts.ready.then(aboneSigdir); document.fonts.addEventListener("loadingdone", aboneSigdir); }
+{ const o = new ResizeObserver(aboneSigdir); document.querySelectorAll(".top-row .puan-chip").forEach((c) => o.observe(c)); }   // sekme değişince ve puan uzayınca yeniden sığdır
+let gosRaf = 0, gosQ = 0;   // gosQ: ibrenin yeri. 0 normal, ortası Turbo, 1 Nitro (eşit kat = eşit adım)
+function gosterge(gecikme) {
+  cancelAnimationFrame(gosRaf); const h = Math.log10(PLANLAR[planSec].kat), i = gosQ, bas = performance.now() + gecikme;
+  const koy = (q) => { gosQ = q; $("abn-ibre").style.transform = `rotate(${180 * q}deg)`; $("abn-dol").style.strokeDashoffset = 100 - 100 * q; $("abn-say").textContent = Math.round(25 * 10 ** q); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return koy(h);
+  koy(i); const kare = (t) => { const q = Math.min(1, Math.max(0, (t - bas) / 1000)); koy(i + (h - i) * (1 - (1 - q) ** 4)); if (q < 1) gosRaf = requestAnimationFrame(kare); }; gosRaf = requestAnimationFrame(kare);
+}
+const planBu = () => state.abone && planSec === planAdi();
+$("abone-sol").addEventListener("click", () => { if (planBu()) { state.abone = null; save(); toast("Abonelik bitti, puanların sende kaldı"); } closeModals(); });
+$("abone-sag").addEventListener("click", () => { if (!planBu()) toast("Ödeme henüz açık değil, çok yakında"); closeModals(); });
 /* Yedekleme: tüm veriler tek bir JSON dosyasına */
 $("backup-btn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify({ app: "odak-todo", version: 1, at: new Date().toISOString(), data: state }, null, 2)], { type: "application/json" });
@@ -2640,45 +2981,62 @@ $("countdown-form").addEventListener("submit", (e) => {
 function renderHeader() {
   const h = new Date().getHours();
   const hi = h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : "İyi akşamlar";
-  $("greeting").textContent = (state.name.trim() ? `${hi}, ${state.name.trim()}` : hi) + "!";
-  // Tarih: üstte gün (Unbounded), altta ay ve gün adı (Onest)
-  const now = new Date();
-  const setAll = (cls, v) => document.querySelectorAll("." + cls).forEach((el) => (el.textContent = v));
-  // iki satırlı etiket: üstte kalın satır, altta soluk satır
-  const setLines = (cls, top, bottom) => document.querySelectorAll("." + cls).forEach((el) => {
-    const i = document.createElement("i"); i.textContent = top;
-    el.replaceChildren(i, document.createTextNode(bottom));
-  });
-  setAll("js-d-day", now.getDate());
-  setLines("js-d-rest", now.toLocaleDateString("tr-TR", { weekday: "long" }), now.toLocaleDateString("tr-TR", { month: "long" }));
-  // Sınav sayacı: tarihle aynı biçim (büyük sayı + iki satır)
-  const ex = state.exam || {};
-  if (ex.date) {
-    const days = Math.round((new Date(ex.date + "T00:00") - new Date(todayStr() + "T00:00")) / 86400000);
-    setAll("js-exam-days", days > 0 ? days : days === 0 ? "0" : "–");
-    if (days > 0) setLines("js-exam-label", "gün kaldı", ex.name || "sınava");
-    else if (days === 0) setLines("js-exam-label", "Sınav günü", ex.name || "bugün");
-    else setLines("js-exam-label", "Sınav geçti", "yenisini ekle");
-  } else {
-    setAll("js-exam-days", "–");
-    setLines("js-exam-label", "Sınav", "ekle");
-  }
+  const selam = (state.name.trim() ? `${hi}, ${state.name.trim()}` : hi) + "!";
+  $("greeting").textContent = selam;
+  document.querySelectorAll(".js-selam").forEach((e) => (e.textContent = selam));
+  // Üst bar: "179 gün kaldı", altında "22 Aralık Salı · YKS"
+  const ex = state.exam || {}, days = ex.date ? daysUntil(ex.date) : null;
+  const sayac = days === null ? "Sınavını ekle" : days > 0 ? `<em>${days}</em> gün kaldı` : days === 0 ? "Sınav bugün" : "Sınav geçti";
+  const tarih = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + " " + new Date().toLocaleDateString("tr-TR", { weekday: "long" });
+  document.querySelectorAll(".js-sinav").forEach((e) => (e.innerHTML = sayac));
+  document.querySelectorAll(".js-tarih").forEach((e) => (e.textContent = days !== null && ex.name ? `${tarih} · ${ex.name}` : tarih));
   const initial = state.name.trim() ? state.name.trim()[0].toLocaleUpperCase("tr-TR") : "?";
   const face = state.photo ? `<img src="${state.photo}" alt="">` : initial;
-  document.querySelectorAll(".js-avatar").forEach((el) => (el.innerHTML = face));
   $("avatar").innerHTML = face;
-  $("photo-remove").style.display = state.photo ? "inline" : "none";
+  if (!state.photo) $("foto-menu").hidden = true;
 }
 function courseOptions(first) {
   return `<option value="">${first}</option>` + state.courses.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
 }
+const SONSUZ = '<svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M15 8C12.4 4.3 10.4 2.5 7.7 2.5a5.5 5.5 0 0 0 0 11C10.4 13.5 12.4 11.7 15 8s4.6-5.5 7.3-5.5a5.5 5.5 0 0 1 0 11C19.6 13.5 17.6 11.7 15 8z"/></svg>';      // yazı tipindeki ∞ çok küçük kalıyordu
+const puanKisa = (n) => (n >= 10000 ? (Math.floor(n / 100) / 10).toLocaleString("tr-TR") + "b" : n.toLocaleString("tr-TR"));
+let puanGelen = 0, puanUcuyor = false, puanGorunen = 0;   // puanGelen: henüz üst bara uçmamış kazanç
+function puanYaz(n) { puanGorunen = n; document.querySelectorAll(".js-puan").forEach((e) => { if (n === Infinity) e.innerHTML = SONSUZ; else e.textContent = puanKisa(n); }); }
 function kodPuanCiz() {
   if (!window.Garaj || !garajKur.ok || !window.Garaj.puan) return;
   const p = window.Garaj.puan();
   $("kod-bakiye").textContent = p.yazi;
-  $("puan-chip-n").textContent = p.yazi;
-  document.querySelector(".puan-chip").classList.toggle("sinirsiz", p.sinirsiz);
-  $("kod-alt").textContent = p.sinirsiz ? "PATIPARTI açık · SIFIRLA ile eski puanına dönersin" : `puan · toplam ${p.kazanilan.toLocaleString("tr-TR")} kazandın`;
+  document.querySelectorAll(".puan-chip").forEach((c) => { c.classList.toggle("sinirsiz", p.sinirsiz); c.setAttribute("aria-label", `Puanın: ${p.yazi}`); });
+  $("kod-alt").textContent = p.sinirsiz ? "PATIPARTI açık. SIFIRLA yazınca eski puanına dönersin." : `Toplam ${p.kazanilan.toLocaleString("tr-TR")} puan kazandın.`;
+  if (p.sinirsiz) puanGelen = 0;
+  if (puanGelen > 0) puanUcur(); else if (!puanUcuyor) puanYaz(p.bakiye);
+}
+/* Kazanılan puan ekrandan üst bara uçar, sayı yukarı sayar */
+async function puanUcur() {
+  if (!puanGelen || puanUcuyor || document.hidden) return;
+  if ($("splash")) return void setTimeout(puanUcur, 500);
+  const chip = [...document.querySelectorAll(".puan-chip")].find((c) => c.offsetParent), cihaz = document.querySelector(".device");
+  const art = puanGelen, bas = puanGorunen; puanGelen = 0; puanUcuyor = true;
+  try {
+    if (chip && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const z = parseFloat(cihaz.style.zoom) || 1, D = cihaz.getBoundingClientRect(), C = chip.getBoundingClientRect();
+      const e = document.createElement("div"); e.className = "puan-ucan"; e.innerHTML = `${chip.querySelector("i").innerHTML}+${art}`;
+      cihaz.append(e);
+      const x0 = (D.width / z - e.offsetWidth) / 2, y0 = D.height / z * .42;
+      const dx = (C.left + C.width / 2 - D.left) / z - e.offsetWidth / 2 - x0, dy = (C.top + C.height / 2 - D.top) / z - e.offsetHeight / 2 - y0;
+      e.style.left = `${x0}px`; e.style.top = `${y0}px`;
+      const a = e.animate([
+        { transform: "translateY(16px) scale(.5)", opacity: 0, easing: "cubic-bezier(.3, 1.5, .5, 1)" },
+        { transform: "none", opacity: 1, offset: .24 },
+        { transform: "none", opacity: 1, offset: .5, easing: "cubic-bezier(.55, 0, .75, .4)" },
+        { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: .85 }], { duration: 1350, fill: "forwards" });
+      await Promise.race([a.finished, new Promise((r) => setTimeout(r, 1700))]);
+      e.remove();
+      document.querySelectorAll(".puan-chip").forEach((c) => { c.classList.remove("art"); void c.offsetWidth; c.classList.add("art"); });
+      for (let i = 1; i <= 12; i++) { puanYaz(Math.round(bas + art * i / 12)); await new Promise((r) => setTimeout(r, 38)); }
+    }
+  } catch (e) {}
+  puanUcuyor = false; kodPuanCiz();
 }
 $("kod-form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -2687,31 +3045,34 @@ $("kod-form").addEventListener("submit", (e) => {
   const m = window.Garaj && garajKur.ok ? window.Garaj.kod(v) : null;
   toast(m || "Geçersiz kod");
   if (m) { $("kod-input").value = ""; $("kod-input").blur(); }
-  kodPuanCiz();
+  kodPuanCiz(); aboneCiz();
 });
 function render() {
   const today = todayStr();
   renderHeader();
-  kodPuanCiz();
+  kodPuanCiz(); aboneCiz();
   if (window.Garaj && garajKur.ok) window.Garaj.rafCiz();
   if (document.activeElement !== $("name-input")) $("name-input").value = state.name;
 
   // Anasayfa
   // Tüm görevler: önce yapılacaklar (tarihe göre, tarihsizler sonda), sonra bitenler
   const byDue = (a, b) => (a.due || "9999") + (a.time || "") < (b.due || "9999") + (b.time || "") ? -1 : 1;
-  const allT = [...state.tasks.filter((t) => !t.done).sort(byDue), ...state.tasks.filter((t) => t.done)];
-  $("home-list").innerHTML = allT.length ? allT.map(taskRow).join("") : `<div class="empty">Henüz görev yok. Üstteki + ile ekleyebilirsin.</div>`;
+  // Ana sayfada en yakın 3 görev, gerisi Görevler sayfasında
+  const acik = state.tasks.filter((t) => !t.done).sort(byDue), biten = state.tasks.filter((t) => t.done), yok = "Henüz görev yok. Üstteki + ile ekleyebilirsin.";
+  $("home-list").innerHTML = !state.tasks.length ? `<div class="empty">${yok}</div>`
+    : (acik.length ? acik.slice(0, 3).map(taskRow).join("") : `<div class="empty">Bütün görevlerin bitti</div>`)
+    + (state.tasks.length > Math.min(3, acik.length) ? `<button class="tumu" type="button" data-go="tasks">Tümünü gör</button>` : "");
 
   // Dersler
   renderLessons();
 
   // Görevler
-  const list = state.tasks.filter((t) => filter === "all" || (filter === "done" ? t.done : !t.done));
+  const list = filter === "all" ? [...acik, ...biten] : filter === "done" ? biten : acik;
   const nd = state.tasks.filter((t) => t.done).length;
   $("tf-active").textContent = state.tasks.length - nd || "";
   $("tf-done").textContent = nd || "";
   $("tf-all").textContent = state.tasks.length || "";
-  $("task-list").innerHTML = list.length ? list.map(taskRow).join("") : `<div class="empty">Burada görev yok</div>`;
+  $("task-list").innerHTML = list.length ? list.map(taskRow).join("") : `<div class="empty">${filter === "done" ? "Henüz biten görev yok" : state.tasks.length ? "Bütün görevlerin bitti" : yok}</div>`;
 
   // Odak oturumları
   renderSessions(); drawTimer();
@@ -2803,6 +3164,7 @@ setTimeout(layoutScene);
 const ONB_KEY = "todo-onboarded-v1";
 const onboarded = (() => { try { return localStorage.getItem(ONB_KEY) === "1"; } catch (e) { return false; } })();
 setTimeout(() => $("splash").remove(), 3000);
+setTimeout(kayIpucu, 4000);
 /* Telefonda klavye: açıkken barı gizle, pencereyi görünen alana ortala; kapanınca kaymış ekranı yerine al */
 if (!matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const kok = document.documentElement, vv = window.visualViewport;
@@ -2816,7 +3178,37 @@ if (!matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.addEventListener("focusin", olc);
   document.addEventListener("focusout", () => setTimeout(olc, 60));
   if (vv) vv.addEventListener("resize", olc);
+
+  /* Ekran boyu: iPhone, ana ekrandan açılan uygulamayı durum çubuğu kadar kısa ölçebiliyor (WebKit 313800, 254868);
+     alttaki barlar o kadar yukarıda kalıyor. Önce belge uzatılıp tam boy geri istenir (.kisa). Yine gelmezse alttaki
+     şeride zaten çizim yapılamıyor; ana ekran çizgisi payı da orada kaldığı için bar sayfanın dibine iner (.kisa-kaldi). */
+  if (navigator.standalone === true) {
+    let enBoy = 0, enGen = 0;
+    const dik = () => innerWidth < innerHeight && Math.abs(innerWidth - screen.width) < 2;
+    const eksikMi = () => {
+      const eksik = screen.height - innerHeight, ust = parseFloat(getComputedStyle(kok).getPropertyValue("--sat")) || 0;
+      return dik() && ust > 0 && eksik > 20 && eksik <= ust + 24;
+    };
+    const boy = () => {
+      if (kok.classList.contains("klavye")) return;
+      if (innerWidth !== enGen) { enGen = innerWidth; enBoy = 0; }
+      /* Klavye kapandıktan sonra ekran kısa kaldıysa yeniden ölçtür */
+      if (enBoy - innerHeight > 4) {
+        const d = document.querySelector(".device"), f = $("phone"), y = f.scrollTop;
+        d.style.display = "none"; void d.offsetHeight; d.style.display = ""; f.scrollTop = y;
+      }
+      enBoy = Math.max(enBoy, innerHeight);
+      if (eksikMi()) kok.classList.add("kisa");
+      requestAnimationFrame(() => requestAnimationFrame(() => kok.classList.toggle("kisa-kaldi", eksikMi())));
+    };
+    boy();
+    addEventListener("resize", boy);
+    addEventListener("pageshow", boy);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(boy, 120); });
+    document.addEventListener("focusout", () => setTimeout(boy, 260));
+  }
 }
+zilCiz(); sayacYukle(); drawTimer();
 /* PWA: yalnızca yayında (https) service worker kur; yerel geliştirmede önbellek karışmasın */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -2838,7 +3230,6 @@ function onbFinish() {
   setTimeout(() => { o.classList.remove("open", "done"); o.setAttribute("aria-hidden", "true"); }, 450);
 }
 if (!onboarded) {
-  $("onb-themes").innerHTML = $("theme-seg").innerHTML;
   $("onb").classList.add("open"); $("onb").setAttribute("aria-hidden", "false");
   setTimeout(() => $("onb-hero").classList.add("ciz"), 2500);   // açılış ekranı kalkınca kutu çizilmeye başlasın
   onbShow(0);
@@ -2853,6 +3244,8 @@ $("onb-back").addEventListener("click", () => onbShow(Math.max(0, onbStep - 1)))
 $("onb-name").addEventListener("keydown", (e) => { if (e.key === "Enter") onbShow(1); });
 </script>
 <script src="araba/dekor.js" defer></script>
-<script src="araba/garaj.js?v=5" defer onload="garajKur()"></script>
+<script>window.ARABA3B = "araba3b/";</script>
+<script src="araba3b/arac3b.js?v=20261222160857" defer></script>
+<script src="araba/garaj.js?v=20261222160857" defer onload="garajKur()"></script>
 </body>
 </html>
